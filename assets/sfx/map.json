@@ -1,0 +1,42 @@
+{
+  "hook": {
+    "file": "impact.wav",
+    "gain": -4
+  },
+  "scene": {
+    "file": "whoosh.wav",
+    "gain": -10
+  },
+  "whip": {
+    "file": "whip.wav",
+    "gain": -8
+  },
+  "pop": {
+    "file": "pop.wav",
+    "gain": -12
+  },
+  "tick": {
+    "file": "tick.wav",
+    "gain": -16
+  },
+  "alert": {
+    "file": "alert.wav",
+    "gain": -14
+  },
+  "shock": {
+    "file": "impact.wav",
+    "gain": -8
+  },
+  "glitch": {
+    "file": "glitch.wav",
+    "gain": -14
+  },
+  "riser": {
+    "file": "riser.wav",
+    "gain": -14
+  },
+  "end": {
+    "file": "ding.wav",
+    "gain": -10
+  }
+}

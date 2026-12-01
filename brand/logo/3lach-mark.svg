@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><defs><linearGradient id="ring" x1="120" y1="120" x2="960" y2="960" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FF5020"/><stop offset="1" stop-color="#FF2D73"/></linearGradient></defs>
+<circle cx="540" cy="540" r="420" fill="url(#ring)"/>
+<circle cx="540" cy="540" r="370" fill="#0B0B10"/>
+<path fill="#FF4F1A" fill-rule="evenodd" d="M344 666L430 432H517L603 666H523L513 633H431L421 666ZM447 580L472 497L497 580Z"/>
+<rect x="635" y="432" width="75" height="234" fill="#FF4F1A"/></svg>

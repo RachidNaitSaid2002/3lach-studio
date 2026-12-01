@@ -1,0 +1,7 @@
+{
+  "colors": { "bg": "", "surface": "", "text": "", "muted": "", "accent": "", "danger": "", "success": "" },
+  "fonts": { "arabic": "", "latin": "", "mono": "" },
+  "type": { "hook": 0, "caption": 0, "label": 0 },
+  "radius": 0,
+  "motion": { "enterFrames": 0, "exitFrames": 0, "spring": { "damping": 0, "stiffness": 0 } }
+}

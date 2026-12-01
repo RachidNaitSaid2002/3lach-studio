@@ -1,0 +1,18 @@
+# 3lach reel service (local only). Install (user level, no linger):
+#   cp systemd/3lach-renderer.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now 3lach-renderer
+# Logs: journalctl --user -u 3lach-renderer -f
+[Unit]
+Description=3lach reel renderer (127.0.0.1:8787)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/3lach-studio/renderer
+ExecStart=%h/3lach-studio/renderer/.venv/bin/uvicorn service:app --host 127.0.0.1 --port 8787 --workers 1
+Restart=on-failure
+RestartSec=5
+# fnm puts node under a per-shell path: give the service a stable node for Remotion
+Environment=PATH=%h/.local/share/fnm/aliases/default/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

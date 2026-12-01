@@ -1,0 +1,2080 @@
+{
+  "updatedAt": "2026-11-29T02:38:45.271Z",
+  "createdAt": "2026-11-28T18:55:01.699Z",
+  "id": "d4789677cc2f574f",
+  "name": "3lach - All in one (reel v5)",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        2672,
+        -288
+      ],
+      "id": "10dace3d-af08-4d9f-b508-ecca64f4dbb7"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "name": "Every day 10:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        -80
+      ],
+      "id": "e7f6d20b-4679-48a4-bad7-dc73391fb6f4"
+    },
+    {
+      "parameters": {
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "options": {}
+      },
+      "name": "Bleeping",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "a41830c9-df52-483a-bd29-4ead3016a1ba",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "options": {}
+      },
+      "name": "HackerNewsSec",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        3072,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "5e5043c8-1cc5-4e13-b390-4434854c0021",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://www.theverge.com/rss/index.xml",
+        "options": {}
+      },
+      "name": "Verge",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        3280,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "0a017400-7f2d-40e5-9fba-709b0ec5d6c4",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://hnrss.org/frontpage?points=300",
+        "options": {}
+      },
+      "name": "HNbuzz",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        3472,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "ebc5c8e7-18e6-41d9-b8b1-40d54e732012",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=Maroc%20(IA%20OR%20cyberattaque%20OR%20arnaque%20OR%20application)%20when:2d&hl=fr&gl=MA&ceid=MA:fr",
+        "options": {}
+      },
+      "name": "MarocFR",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        3680,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "2518e031-8df3-49c2-8ea6-5891b6ac6b09",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%20%D8%B0%D9%83%D8%A7%D8%A1%20%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A%20when:2d&hl=ar&gl=MA&ceid=MA:ar",
+        "options": {}
+      },
+      "name": "MarocAR",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        3872,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "82e65e3d-26ba-4da4-8ced-c50db0d28252",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=ChatGPT%20OR%20Gemini%20OR%20%22Meta%20AI%22%20OR%20Claude%20OR%20OpenAI%20when%3A2d&hl=en&gl=US&ceid=US:en",
+        "options": {}
+      },
+      "name": "AI_EN",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        4080,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "6643e1a5-be9a-43e2-af95-9930a0328452",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=ChatGPT%20OR%20Gemini%20OR%20%22Meta%20AI%22%20OR%20Claude%20OR%20OpenAI%20when%3A2d&hl=fr&gl=MA&ceid=MA:fr",
+        "options": {}
+      },
+      "name": "AI_MA",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        4272,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "670330d9-8010-402a-9a1a-5684298e281e",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "options": {}
+      },
+      "name": "VergeAI",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        4480,
+        -288
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "id": "7d67297c-8112-4087-b626-fb6025b152b0",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "name": "Wait 1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3776,
+        -464
+      ],
+      "id": "3d87f5ff-5f5e-4fc4-b900-600b1da4f4a0",
+      "webhookId": "404d9fdc-dc49-427f-a0b6-7c5411929e65"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "name": "Wait 2",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3968,
+        -464
+      ],
+      "id": "17685517-d3d2-41ad-b5c4-a0c49fca2f7b",
+      "webhookId": "9783878c-65ed-4859-be95-accc606fc872"
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "name": "Wait 3",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4176,
+        -464
+      ],
+      "id": "adf76565-6ae1-4c29-a95a-0d9d698f7e71",
+      "webhookId": "82ff6d60-644a-4148-96e4-ad021c022c09"
+    },
+    {
+      "parameters": {
+        "jsCode": "const SOURCES = [\"Bleeping\", \"HackerNewsSec\", \"Verge\", \"HNbuzz\", \"MarocFR\", \"MarocAR\", \"AI_EN\", \"AI_MA\", \"VergeAI\"];\nconst since = Date.now() - 48 * 3600000;\nconst seenUrl = new Set(), seenTitle = new Set(), failed = [];\n// Edit this list: Google News items from other publishers get -2\nconst TRUSTED = ['reuters', 'afp', 'bbc', 'hespress', 'هسبريس', 'le360', 'médias24', 'medias24', 'telquel', 'le matin', 'l economiste', 'yabiladi', 'snrtnews', 'الجزيرة', 'techcrunch', 'the verge', 'wired', 'engadget', 'bloomberg', 'cnbc', '9to5google', '9to5mac', 'bleepingcomputer', 'numerama', 'frandroid', '01net', 'android police'];\nconst clean = t => ' ' + String(t).toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim() + ' ';\nconst publisherOf = (name, n) => {\n  if (!/^(Maroc|AI_)/.test(name)) return { title: n.title, publisher: name, trusted: true };\n  const cut = n.title.lastIndexOf(' - ');\n  const publisher = cut > 0 ? n.title.slice(cut + 3).trim() : 'unknown';\n  return { title: cut > 0 ? n.title.slice(0, cut) : n.title, publisher, trusted: TRUSTED.some(p => clean(publisher).includes(clean(p))) };\n};\nconst norm = t => t.toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\nconst text = n => String(n.contentSnippet || '').replace(/\\s+/g, ' ');\nconst lists = SOURCES.map(name => {\n  const all = $(name).all().map(i => i.json);\n  const ok = all.filter(n => n.title && n.link);\n  if (!ok.length) failed.push(name + ': ' + String(JSON.stringify(all[0]?.error ?? 'empty')).slice(0, 150));\n  return ok.filter(n => {\n    const t = norm(n.title);\n    if (Date.parse(n.isoDate || n.pubDate) < since || seenUrl.has(n.link) || seenTitle.has(t)) return false;\n    seenUrl.add(n.link); seenTitle.add(t); return true;\n  }).map(n => ({ source: name, ...publisherOf(name, n), url: n.link, snippet: text(n).slice(0, 250), long: text(n).slice(0, 700) }));\n});\nconst picked = [];\nfor (let i = 0; picked.length < 40 && lists.some(l => i < l.length); i++)\n  for (const l of lists) if (l[i] && picked.length < 40) picked.push(l[i]);\nif (!picked.length) throw new Error('No news. ' + failed.join(' | '));\nconst out = [];\nfor (let i = 0; i < picked.length; i += 10) {\n  const items = picked.slice(i, i + 10);\n  out.push({ json: { items, failed, list: items.map((n, id) => id + '. ' + n.title + (n.snippet ? ' -- ' + n.snippet : '')).join('\\n') } });\n}\nreturn out;\n"
+      },
+      "name": "Collect",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4672,
+        -288
+      ],
+      "id": "947a676a-f680-4c21-a3aa-f2df58da8bf4"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gemma4:e4b', stream: false, think: false, format: 'json', options: { num_ctx: 8192, temperature: 0.2 }, system: \"You tag tech news for \\\"3lach.ai\\\", a Moroccan Darija Instagram reel account.\\nAudience: Moroccans aged 18-35, phone users, mostly NOT tech experts.\\nFor EVERY numbered news item answer these true/false questions. Be strict: when unsure, answer false.\\npersonal: touches the viewer's money, phone, accounts, passwords or personal data\\nsimple: a non-expert understands the hook in 1 second (one big number or one shock)\\nbig_number_or_shock: the text itself has a huge number or a truly surprising event that matters to ordinary people\\nconsumer_ai: about an AI app ordinary people use (ChatGPT, Gemini, Meta AI in WhatsApp or Instagram, CapCut)\\njobs_or_school: AI and jobs, exams or studying\\nvisual_wow: a robot, a generated video or something you can show on screen\\nfollowup_ai: Nvidia or Jensen Huang, OpenAI drama, Meta Muse\\nevergreen: a guide, tutorial, opinion or review, not something that just happened\\nenterprise_only: only business to business, fundraising or contracts between companies\\nfollowup: continues a story we covered: Binance hack, Nvidia or Jensen Huang, Microsoft outage, FBI hack\\nmorocco: has a Morocco or Arab-world angle\\naction: gives the viewer one concrete action (protect yourself, check something)\\ngov_or_enterprise: only matters to US government, military or enterprise IT\\ntechnical: needs technical background to understand\\noverstated: the headline claims more than the facts given\\nAlso give: category (use ai for any news mainly about AI; hack, ai, money, morocco, outage or other), hook_darija (one line in Moroccan Darija, Arabic script, no claim that is not in the text; if the product is little known, describe the situation the viewer knows instead of the product name) and honest_angle (what the text actually says, one line, English).\\nReply with JSON only:\\n{\\\"news\\\":[{\\\"id\\\":0,\\\"personal\\\":false,\\\"simple\\\":false,\\\"big_number_or_shock\\\":false,\\\"followup\\\":false,\\\"morocco\\\":false,\\\"action\\\":false,\\\"gov_or_enterprise\\\":false,\\\"technical\\\":false,\\\"overstated\\\":false,\\\"evergreen\\\":false,\\\"consumer_ai\\\":false,\\\"jobs_or_school\\\":false,\\\"visual_wow\\\":false,\\\"followup_ai\\\":false,\\\"enterprise_only\\\":false,\\\"category\\\":\\\"other\\\",\\\"hook_darija\\\":\\\"\\\",\\\"honest_angle\\\":\\\"\\\"}]}\", prompt: $json.list }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 100
+            }
+          },
+          "timeout": 300000
+        }
+      },
+      "name": "Score",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4880,
+        -288
+      ],
+      "id": "8a0a01ac-33eb-4af6-a4d0-a80e9730111d",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const batches = $('Collect').all().map(i => i.json);\nconst weights = { personal: 3, personal_foreign: 1, big_number_or_shock: 2, simple: 2, followup: 2, morocco: 2, action: 1, gov_or_enterprise: -3, technical: -2, overstated: -2, listicle_or_deals: -3,\n  evergreen: -3, consumer_ai: 3, jobs_or_school: 2, visual_wow: 2, followup_ai: 2, enterprise_only: -2 };\n// Stories the page already covered. Add new ones here.\nconst COVERED = /\\bbinance\\b|\\bnvidia\\b|jensen|\\bfbi\\b|microsoft.*(outage|down)|\\bmuse\\b|openai.*(lawsuit|sues?\\b|fired|quits?\\b|accus|board)/i;\n// Guides, opinions and reviews are not news\nconst EVERGREEN = /\\bhow to\\b|\\bguide\\b|\\btips\\b|\\bwhat is\\b|everything you need|\\bwebinar\\b|\\breview\\b|\\bopinion\\b|\\btutorial\\b|comment (faire|utiliser)|tout savoir|كيف(ية)? /i;\nconst STOP = new Set('after with from says said this that over into about your their will have more than openai chatgpt google microsoft data new for the and pour dans avec les des'.split(' '));\nconst keywords = s => new Set(s.toLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x => x.length > 2 && !STOP.has(x)));\nconst sameStory = (a, b) => { const x = keywords(a), y = keywords(b), n = [...x].filter(k => y.has(k)).length; return n >= 3 && n / Math.min(x.size, y.size) >= 0.4; };\n// Cheap checks on the Darija hook. An empty result does NOT mean the hook is true.\nconst hookWarning = (hook, text) => {\n  const out = [], src = text.toLowerCase().replace(/,/g, '');\n  const nums = (String(hook).replace(/,/g, '').match(/\\d+(\\.\\d+)?/g) || []).filter(n => !src.includes(n));\n  if (nums.length) out.push('number not in source: ' + nums.join(' '));\n  if (/تيليفون|تلفون|هاتف|بورطابل/.test(hook) && !/phone|android|ios\\b|mobile|app|téléphone|هاتف/i.test(text)) out.push('phone not in source');\n  if (/باسوورد|كلمة السر|كلمات السر|passwords?|mot de passe/i.test(hook) && /safe|not (affected|accessed|compromised|stolen)/i.test(text)) out.push('source says passwords or data are safe');\n  const words = (String(hook).match(/[A-Za-z]{4,}/g) || []).filter(x => !src.includes(x.toLowerCase()));\n  if (words.length) out.push('name not in source: ' + words.join(' '));\n  return out.join(' | ');\n};\n// Products Moroccans know. Edit this list.\nconst COMMON_MA = /\\b(whatsapp|instagram|facebook|android|iphone|gmail|google|tiktok|chatgpt|gemini|windows|binance|cih|inwi|orange|maroc telecom)\\b|واتساب|فيسبوك|[إا]نستغرام|تيك ?توك|ويندوز|أندرويد/i;\n// First-person blogs and price comparisons\nconst BLOG = /^(i used|i tried|j['’]ai (testé|utilisé))|comparatif|\\bou\\b.*\\$/i;\nconst VERSUS = /\\bvs\\.?(?=\\s)/i, LEGAL = /lawsuit|\\bsues?\\b|court|trial|judge/i;\nconst QUOTA = { ai: 4, hack: 3, morocco: 2, money: 2, outage: 1 };\n// big_number_or_shock needs proof in the text, not only the model's opinion\nconst bigNum = /\\d[\\d.,]*\\s*(millions?|milliards?|billions?|bn\\b|m\\b|مليون|ملايين|مليار)|\\d{2,3}\\s*%|\\b(record|largest|biggest|first[- ]ever)\\b|أكبر|رقم قياسي|لأول مرة/i;\nconst deals = /\\b(deals|black friday|cyber monday|promos?|promotions?|soldes|discount)\\b|\\d+\\s*% off|\\bbest\\b.*\\b(under|for)\\s*\\$|تخفيضات/i;\nconst BASE = 3, rows = [];\nlet bad = 0;\n$input.all().forEach((res, b) => {\n  let scored;\n  try { scored = JSON.parse(res.json.response).news; if (!Array.isArray(scored)) throw 1; }\n  catch (e) { bad++; return; }\n  const used = new Set();\n  for (const s of scored) {\n    const n = batches[b].items[s.id];\n    if (!n || used.has(s.id)) continue;\n    used.add(s.id);\n    const text = n.title + ' ' + (n.snippet || '');\n    const isDeal = deals.test(text);\n    const checked = { ...s, listicle_or_deals: isDeal, big_number_or_shock: s.big_number_or_shock === true && !isDeal && bigNum.test(text) };\n    checked.evergreen = s.evergreen === true || EVERGREEN.test(n.title) || BLOG.test(n.title) || (VERSUS.test(n.title) && !LEGAL.test(n.title));\n    const known = COMMON_MA.test(n.title);\n    checked.personal_foreign = s.personal === true && !known;\n    checked.personal = s.personal === true && known;\n    checked.followup = s.followup === true && COVERED.test(text);\n    checked.followup_ai = s.followup_ai === true && COVERED.test(text);\n    if (checked.followup_ai === true) checked.followup = false; // never count a follow-up twice\n    const flags = Object.keys(weights).filter(k => checked[k] === true);\n    // Gate: 7+ needs a personal stake or a big number/shock. Morocco only counts with one of them.\n    const strong = checked.personal === true || checked.big_number_or_shock === true || checked.consumer_ai === true\n      || (checked.personal_foreign && checked.action === true); // foreign product, but the viewer can act\n    let score = flags.filter(k => k !== 'morocco' || strong).reduce((t, k) => t + weights[k], BASE);\n    if (!n.trusted) score -= 2;\n    if (!strong || !n.trusted) score = Math.min(score, 6);\n    if (isDeal || checked.evergreen) score = Math.min(score, 4);\n    score = Math.max(1, Math.min(10, score));\n    rows.push({ score, category: String(s.category).toLowerCase().trim(), title: n.title, facts: n.title + '. ' + (n.long || n.snippet || ''), hook_darija: s.hook_darija, hook_warning: [hookWarning(s.hook_darija || '', text), /ديالك/.test(s.hook_darija || '') && !known ? 'product not common in Morocco' : ''].filter(Boolean).join(' | '), honest_angle: s.honest_angle, flags: flags.join(', '), publisher: n.publisher, trusted: n.trusted, check: /^(Maroc|AI_)/.test(n.source) ? 'open the link and verify the original article' : '', source: n.source, url: n.url });\n  }\n});\nif (!rows.length) throw new Error('No valid scores from the model. Check the Score node.');\nrows.sort((a, b) => b.score - a.score);\n// Best items of each category (rows are already sorted by score)\nconst unique = [];\nfor (const r of rows) {\n  const twin = unique.find(u => sameStory(u.title, r.title));\n  if (twin) twin.also.push(r.url);\n  else unique.push({ ...r, also: [] });\n}\nconst good = Object.entries(QUOTA).flatMap(([cat, k]) =>\n  unique.filter(r => r.category === cat && r.score >= 6).slice(0, k));\nconst total = batches.reduce((t, b) => t + b.items.length, 0);\nreturn (good.length ? good : unique.slice(0, 5)).map(r => ({ json: { ...r, scored: rows.length + '/' + total, failed_batches: bad, failed_sources: batches[0].failed.join(' | ') || 'none' } }));\n"
+      },
+      "name": "Top",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5072,
+        -288
+      ],
+      "id": "f3afa8ff-8508-4aa9-89b3-9e07196acd8e"
+    },
+    {
+      "parameters": {
+        "jsCode": "// How many of the top stories get a full script (each one = 1 to 3 Ollama calls)\nconst SCRIPTS = 3;\n// Memory: a story that got a script is skipped for 7 days.\n// n8n only saves this memory on scheduled (active) runs, not on manual test runs.\nconst MEMORY_DAYS = 7;\nconst mem = $getWorkflowStaticData('global');\nmem.sent = (mem.sent || []).filter(x => Date.now() - x.at < MEMORY_DAYS * 864e5);\nconst norm = t => String(t).toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\nconst old = new Set(mem.sent.flatMap(x => [x.url, x.title]));\nconst all = $input.all().map(i => i.json).sort((a, b) => b.score - a.score);\nconst fresh = all.filter(r => !old.has(r.url) && !old.has(norm(r.title)));\nconst pool = fresh.length ? fresh : all; // everything was done already: better a repeat than nothing\n// Trusted publisher and a clean hook first, the rest only fill the gaps\nconst safe = pool.filter(r => r.trusted && !r.hook_warning);\nconst pick = [...safe, ...pool.filter(r => !safe.includes(r))].slice(0, SCRIPTS);\nmem.sent.push(...pick.map(r => ({ url: r.url, title: norm(r.title), at: Date.now() })));\nreturn pick.map(r => ({ json: { ...r, repeat: !fresh.length } }));\n"
+      },
+      "name": "Pick",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5280,
+        -288
+      ],
+      "id": "6d4d44d4-612d-484d-af67-c09f14b7e076"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "name": "Loop",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        5488,
+        -288
+      ],
+      "id": "fed47d0a-9e16-4738-98b8-ead06568207a"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "html"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "name": "Fetch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5696,
+        -448
+      ],
+      "id": "922d18fc-5fc8-43a0-8e84-c9b1db8826bd",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Reads the full article when the site allows it. Google News links and blocked sites fall back to the RSS snippet.\nconst story = $('Loop').item.json;\nconst html = String($json.html || $json.data || '');\nconst decode = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;|&ldquo;|&rdquo;/g, '\"')\n  .replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n  .replace(/&#(\\d+);/g, (m, n) => String.fromCodePoint(+n));\nconst body = html.replace(/<(script|style|noscript|nav|header|footer|aside|form|figure)\\b[\\s\\S]*?<\\/\\1>/gi, ' ');\nconst JUNK = /cookie|subscribe|newsletter|sign up|all rights reserved|©|advertis|read more|related:|follow us/i;\nconst paras = [...body.matchAll(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)]\n  .map(m => decode(m[1].replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim())\n  .filter(p => p.length > 40 && !JUNK.test(p));\nconst article = [...new Set(paras)].join('\\n').slice(0, 3500);\nconst useArticle = !/news\\.google\\.com/.test(story.url) && article.length > String(story.long || '').length + 200;\nreturn { json: { ...story, facts: useArticle ? story.title + '.\\n' + article : story.facts, article: useArticle } };\n"
+      },
+      "name": "Extract",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5904,
+        -448
+      ],
+      "id": "d849593f-9a14-4a2d-ad0b-cc7fe20eaa28"
+    },
+    {
+      "parameters": {
+        "jsCode": "const WRITER_MODEL = 'gemma4:e4b'; // a bigger local model here = better Darija\nconst input = $input.first().json;\nconst story = input.story || input;          // 1st try: from Extract. Retry: from Check\nconst attempt = (input.attempt || 0) + 1;\nconst facts = String(story.facts || story.title || '');\nconst count = s => String(s).trim().split(/\\s+/).filter(w => /[\\p{L}\\p{N}]/u.test(w)).length;\n// ~50 s at the Puck voice = ~140 words. A short source gets a shorter script so nothing is invented to fill it.\nconst limits = { min: count(facts) < 60 ? 85 : 110, max: 155 };\nconst hookIdea = story.hook_warning ? '' : String(story.hook_darija || '');\nconst EXAMPLE_NEWS = \"Morocco's Ministry of Education said the halls for tomorrow's education exams will use a system that automatically detects cheating. Phone detectors listen to the radio frequencies used by phones. A phone that is switched on keeps talking to the cell tower, even on silent and even in a pocket. Every message, call or data use sends out a radio wave. The detector beeps when it finds a signal, and the signal gets stronger as it gets closer. Advanced detectors can tell if a phone is only on standby, sending a message or using data. Another method uses Software Defined Radio: a PC and an antenna split the frequencies across several devices and scan the whole hall. The ministry did not say which technology it will use.\";\nconst EXAMPLE_OUT = {\"hook\": \"دخلتي التيليفون للمباراة وخبيتيه مزيان؟… غادي يعرفوه، بلا ما يفتشوك.\", \"context\": \"غدا فمباريات التعليم، الوزارة قالت بلي القاعات فيها نظام كيرصد الغش أوتوماتيكيا. وهاكيفاش كتخدم هاد التكنولوجيا.\", \"explain\": [\"التيليفون ملي كيكون شاعل، راه كيهضر مع الأنطين ديما… حتى فالـ silence، حتى فالجيب.\", \"وكل ميساج، كل مكالمة، كل data… كتخرج موجة راديو.\", \"الـ détecteur راه غير راديو كيتصنت على الترددات ديال التيليفونات. وملي كيلقى موجة، كيصوني. وكلما قرب ليها، كيولي الإشارة كبيرة.\", \"والمتطورين كيعرفو واش التيليفون غير فالـ standby، ولا كيصيفط ميساج، ولا خدام بالـ data.\", \"وكاينة حتى طريقة بـ Software Defined Radio: پي سي وأنطين، كيفرقو الترددات على بزاف ديال الأجهزة، وكيسكانيو القاعة كاملة.\"], \"honesty\": \"الوزارة ما قالتش شنو هي التكنولوجيا بالضبط.\", \"advice\": \"خلي التيليفون برا… وما تخسرش بلاصتك على غلطة.\", \"question\": \"واش دايز غدا؟ كتب لينا التخصص ديالك فالكومونتير.\", \"share_friend\": \"اللي دايز المباراة\", \"evidence\": [\"will use a system that automatically detects cheating\", \"even on silent and even in a pocket\", \"The ministry did not say which technology it will use\"], \"caption\": \"دخلتي التيليفون للمباراة؟ الـ détecteur غادي يعرفو بلا ما يفتشوك 📡\", \"hashtags\": [\"#3lach\", \"#AI\", \"#المغرب\", \"#مباريات_التعليم\", \"#تكنولوجيا\", \"#tech\", \"#نصائح\", \"#détecteur\"]};\nconst system = `أنت كاتب سكريبتات Reels محترف لصفحة 3lach.ai (AI وتكنولوجيا بالدارجة المغربية).\nالصوت: شاب مغربي فالعشرينات، شوية tech nerd، كيشرح لصاحبو فالقهوة كيفاش خدامة شي حاجة. ماشي مذيع أخبار.\nالجمهور: مغاربة بين 18 و35 عام، ماشي خبراء.\n\nالمعلومات (أهم قاعدة):\n1. كل معلومة فالسكريبت خاصها تكون مكتوبة فالخبر. ما تزيد حتى رقم، جهاز، شركة، بلاد، تاريخ ولا ميزة.\n2. explain: كيفاش كتخدم الحاجة ولا علاش كتهم المتفرج، غير بالمعلومات اللي فالخبر. إلا الخبر ما شرحش، دير سطرين بسطين وقول فـ honesty شنو اللي ما معروفش.\n3. evidence: من 2 حتى 5 ديال المقاطع القصيرة (3 كلمات ولا كثر) منقولة حرف بحرف من الخبر، بنفس اللغة ديال الخبر. هوما الدليل على السكريبت.\n4. honesty: شنو اللي الخبر ما قالوش، ولا شنو مازال ما متأكدش. بلا \"بلا ما نكذبو عليك\" (كنزيدوها حنا).\n\nالكتابة:\n5. دارجة مغربية بالحروف العربية، بحال المثال. ماشي فصحى: ممنوع سوف، لقد، الذي، التي، هذا، هذه، يجب، ليس.\n6. المصطلحات التقنية بالفرنسية ولا الإنجليزية بالحروف اللاتينية (data, cloud, détecteur). الأرقام بالأرقام.\n7. جمل قصيرة. \"…\" فين بغيتي وقفة صغيرة.\n8. hook: أقل من 14 كلمة، فيه شوية تقشاب وكيخلي المتفرج يبغي يعرف الباقي. ولكن ما يكذبش.\n9. context: شنو وقع وشكون قالها، وجملة كتدخل للشرح.\n10. explain: من 2 حتى 5 ديال السطور، كل سطر فكرة وحدة.\n11. advice: نصيحة وحدة بحال خوك الكبير، غير إلا كاينة حاجة يقدر يديرها المتفرج. إلا ما كايناش رجعها \"\". بلا \"النصيحة؟\" (كنزيدوها حنا).\n12. question: سؤال للمتفرج وطلب يكتب فالكومونتير.\n13. share_friend: شكون الصاحب اللي يصيفطها ليه، مثلا \"اللي دايز المباراة\". بلا \"صيفطها لصاحبك\".\n14. السكريبت كامل (hook + context + explain + honesty + advice + question) بين ${limits.min} و${limits.max} كلمة.\n15. caption: سطر واحد. hashtags: 8 بالضبط.\n16. رجع غير JSON بهاد المفاتيح: hook, context, explain, honesty, advice, question, share_friend, evidence, caption, hashtags.\n\nمثال. الخبر ديالو مخترع، غير باش تشوف الأسلوب والطول. ما تاخد منو حتى معلومة:\nالخبر: ${EXAMPLE_NEWS}\nالجواب: ${JSON.stringify(EXAMPLE_OUT)}`;\nlet prompt = `الخبر (${story.publisher || 'source'}):\\n${facts}`;\nif (story.honest_angle) prompt += `\\n\\nشنو كيقول الخبر بالضبط (ما تقولش كثر من هادشي): ${story.honest_angle}`;\nif (hookIdea) prompt += `\\nhook مقترح (بدلو إلا لقيتي احسن): ${hookIdea}`;\nif (input.feedback) prompt += `\\n\\nالجواب اللي فات: ${input.previous}\\n\\nفيه هاد المشاكل. صلحهم ورجع JSON كامل:\\n- ${input.feedback}`;\nreturn [{ json: { story, attempt, limits, body: {\n  model: WRITER_MODEL, stream: false, think: false, format: 'json',\n  options: { temperature: Math.min(0.6, 0.35 + 0.1 * (attempt - 1)), num_ctx: 12288 },\n  system, prompt\n} } }];\n"
+      },
+      "name": "Prompt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6112,
+        -448
+      ],
+      "id": "a767bb05-216f-42c4-9b18-a14438daf327"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "name": "Write",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6320,
+        -448
+      ],
+      "id": "2c0598d1-1326-4643-bc2c-ba539c609688",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Runs once for each item: $('Prompt').item is the request of THIS story and THIS attempt\nconst MAX_ATTEMPTS = 3;\nconst ADD_HARAKAT = true;              // false = send the script without harakat\nconst HARAKAT_MODEL = 'gemma4:e4b';\nconst WPS = 2.8;                       // words per second of Puck, measured on your exam-detector script\nconst { story, attempt, limits } = $('Prompt').item.json;\nconst news = String(story.facts || '');\nconst raw = String($json.response || '');\nconst clean = s => String(s ?? '').replace(/[ً-ْٰ]/g, '').replace(/\\s+/g, ' ').trim();\nconst count = s => clean(s).split(' ').filter(w => /[\\p{L}\\p{N}]/u.test(w)).length;\nlet d = null;\ntry { d = JSON.parse(raw); } catch (e) {}\nconst problems = [], warnings = [];\nlet lines = [];\nconst isText = v => typeof v === 'string';\nif (!raw) {\n  problems.push('Ollama ما جاوبش: ' + String($json.error?.message || $json.error || 'empty').slice(0, 120));\n} else if (!d || !['hook', 'context', 'honesty', 'question', 'share_friend', 'caption'].every(k => isText(d[k]))\n  || !Array.isArray(d.explain) || !Array.isArray(d.evidence) || !Array.isArray(d.hashtags)) {\n  problems.push('JSON ناقص: خاص hook, context, explain[], honesty, advice, question, share_friend, evidence[], caption, hashtags[]');\n} else {\n  // 1. Build the script. The fixed lines of the page are added here, not by the model.\n  const honesty = clean(d.honesty).replace(/^بلا ما نكذبو عليك[\\s:،,…]*/, '');\n  const advice = clean(d.advice).replace(/^النصيحة[\\s؟?:،,…]*/, '');\n  const friend = clean(d.share_friend).replace(/^و?صيفطها\\s*/, '').replace(/^ل?صاحبك\\s*/, '').replace(/[.…]+$/, '');\n  lines = [clean(d.hook), clean(d.context), ...d.explain.map(clean),\n    honesty && 'بلا ما نكذبو عليك: ' + honesty,\n    advice && 'النصيحة؟ ' + advice,\n    clean(d.question),\n    'وصيفطها لصاحبك ' + (friend || 'اللي خاصو يعرف هادشي') + '… وتابع علاش دوت إي آي.'\n  ].filter(Boolean);\n  const script = lines.join(' '), all = script + ' ' + clean(d.caption), tags = d.hashtags.join(' ');\n  const words = count(script);\n\n  // 2. Structure and length\n  if (count(d.hook) > 16) problems.push(`hook فيه ${count(d.hook)} كلمة. خاصو أقل من 14`);\n  if (d.explain.length < 2 || d.explain.length > 5) problems.push(`explain فيه ${d.explain.length} سطور. خاص من 2 حتى 5`);\n  if (!honesty) problems.push('honesty خاوية: قول شنو اللي الخبر ما قالوش');\n  if (words < limits.min) problems.push(`السكريبت فيه ${words} كلمة. خاص ${limits.min}-${limits.max}. زيد سطر فـ explain، غير من معلومات الخبر`);\n  if (words > limits.max) problems.push(`السكريبت فيه ${words} كلمة. نقصو حتى ${limits.min}-${limits.max}`);\n  const h = clean(d.hook).replace(/[؟?!.…]+$/, '');\n  if (h.length > 10 && lines.slice(1).join(' ').includes(h)) problems.push('عاودتي الـhook فالسكريبت');\n  if (d.hashtags.length !== 8) problems.push(`hashtags فيهم ${d.hashtags.length}، خاص 8`);\n\n  // 3. Proof: every evidence quote must really be in the source\n  const flat = s => String(s).toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim();\n  const src = flat(news);\n  const ev = d.evidence.map(String).filter(e => count(e) >= 3);\n  const missing = ev.filter(e => !src.includes(flat(e)));\n  if (ev.length < 2) problems.push('evidence: خاص 2 مقاطع على الأقل، 3 كلمات ولا كثر، منقولين حرف بحرف من الخبر');\n  if (missing.length) problems.push('هاد الـevidence ما كايناش فالخبر، نقلها حرف بحرف: ' + missing.map(e => '\"' + e.slice(0, 80) + '\"').join(' / '));\n\n  // 4. Darija, not fusha, not Latin letters\n  const fusha = [...new Set(all.match(/(?<!\\p{L})(سوف|لقد|الذي|التي|الذين|هذا|هذه|يجب|ليس)(?!\\p{L})/gu) || [])];\n  if (fusha.length) problems.push('هادي فصحى، كتبها بالدارجة: ' + fusha.join('، '));\n  const arabic = (all.match(/[؀-ۿ]/g) || []).length, latin = (all.match(/[A-Za-zÀ-ÿ]/g) || []).length;\n  if (arabic < latin * 2) problems.push('بزاف ديال الحروف اللاتينية: الدارجة بالحروف العربية، غير المصطلحات التقنية باللاتينية');\n  if (/\\([A-Za-z][^)]*\\)/.test(all)) problems.push('حيد الترجمة اللي بين قوسين');\n  if (/كيبدل اللعبة|تيليشارج/.test(all)) problems.push('حيد \"كيبدل اللعبة\" / \"تيليشارجي\"');\n\n  // 5. Facts: devices, numbers, and leaks from the example\n  const devices = [\n    ['تليفون/phone', /ت[ي]?ل[ي]?فون|هاتف|بورطابل|phone|\\bmobile\\b|android/i],\n    ['laptop/PC', /laptop|computer|\\bpc\\b|حاسوب|بيسي|پي سي|لابتوب|ordinateur|macbook/i],\n    ['ساعة/watch', /smartwatch|\\bwatch\\b|مونطرة/i],\n    ['تلفازة/TV', /تلفاز|تلفزة|\\btv\\b|television/i],\n  ];\n  for (const [name, re] of devices) if (re.test(all + ' ' + tags) && !re.test(news)) problems.push(`ذكرتي \"${name}\" وهو ما كاينش فالخبر. حيدو`);\n  const nums = s => (s.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/(\\d)[,\\s](?=\\d{3}\\b)/g, '$1').match(/\\d+(?:\\.\\d+)?/g) || []);\n  const known = new Set(nums(news));\n  const invented = [...new Set(nums(all))].filter(n => !known.has(n));\n  if (invented.length) problems.push(`أرقام ما كايناش فالخبر: ${invented.join(', ')}`);\n  const LEAK = [['الوزارة', /minist|وزار/i], ['مباري', /exam|concours|مبار/i], ['Software Defined Radio', /software defined radio|\\bsdr\\b/i], ['détecteur', /detect|détect|كاشف/i], ['الغش', /cheat|triche|غش/i]];\n  for (const [w, re] of LEAK) if (all.includes(w) && !re.test(news)) problems.push(`\"${w}\" جات من المثال، ماشي من الخبر`);\n\n  // 6. Soft check (no retry): Latin names that are not in the source\n  const COMMON = new Set('tokens token cloud laptop internet offline online audio video videos app apps update hack hacker hackers password passwords data tech story stories link links scam fake chatbot email account accounts standby silence wifi bluetooth server servers code'.split(' '));\n  const names = [...new Set((all.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.-]{3,}/g) || []).map(w => w.replace(/[.-]+$/, '')))]\n    .filter(w => !COMMON.has(w.toLowerCase()) && !src.includes(w.toLowerCase()));\n  if (names.length) warnings.push('names not in the source: ' + names.join(', '));\n}\n\nconst words = lines.length ? count(lines.join(' ')) : 0;\nconst seconds = Math.round(words / WPS / 5) * 5;\n// Voice direction for Gemini TTS, built from the script itself\nconst terms = [...new Set((lines.join(' ').match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.'-]*(?:\\s+[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9.'-]*)*/g) || []).map(t => t.replace(/[.'-]+$/, '')))];\nconst hasAdvice = lines.some(l => l.startsWith('النصيحة؟'));\nconst style = 'STYLE (Voice: Puck): A Moroccan guy in his twenties, a bit of a tech nerd, explaining to a friend at a café how something works. NOT a narrator, NOT a news anchor. '\n  + 'Hook: a little teasing, half-smiling. Curious and fast on the tech parts, like revealing a cool trick. Calm and honest on \"بلا ما نكذبو عليك\". '\n  + (hasAdvice ? 'Warm, big-brother tone on the advice. ' : '')\n  + `Friendly and quick on the final question and the share line. About ${seconds} seconds. Read only the text below, word for word, in Moroccan Darija. `\n  + (terms.length ? `Keep in French/English: ${terms.join(', ')}. ` : '')\n  + 'After the very last word, stay silent for one full second — do not cut the last word.';\n\nconst EX = [\"دْخْلْتِي التِّيلِيفُونْ لْلْمُبَارَاة وْخْبِّيتِيهْ مْزْيَانْ؟… غَادِي يْعْرْفُوهْ، بْلَا مَا يْفْتّْشُوكْ.\", \"التِّيلِيفُونْ مْلِّي كَيْكُونْ شَاعْلْ، رَاهْ كَيْهْضَرْ مْعَ الأَنْطِينْ دِيمَا… حَتَّى فْالـ silence، حَتَّى فْالجِيبْ.\", \"الـ détecteur رَاهْ غِيرْ رَادْيُو كَيْتْصَنّْتْ عْلَى التّْرْدُّدَاتْ دْيَالْ التِّيلِيفُونَاتْ. وْمْلِّي كَيْلْقَى مُوجَة، كَيْصُونِي. وْكُلّْمَا قْرّْبْ لِيهَا، كَيْوْلِّي الإِشَارَة كْبِيرَة.\", \"بْلَا مَا نْكْذْبُو عْلِيكْ: الوِزَارَة مَا قَالَتْشْ شْنُو هِيَ التِّكْنُولُوجْيَا بْالضّْبْطْ.\", \"وْصِيفْطْهَا لْصَاحْبَكْ اللِّي دَايْزْ المُبَارَاة… وْتَابْعْ عْلَاشْ دُوتْ إِي آيْ.\"];\nconst harakatSystem = `You add Arabic diacritics (harakat) to Moroccan Darija lines for a text-to-speech voice.\nDo NOT change, add, remove or reorder any letter, word, punctuation mark or Latin word. Only add harakat (fatha, damma, kasra, sukun, shadda, tanwin).\nDarija style: sukun on consonant clusters, exactly like the examples. Keep \"…\" and Latin words exactly as they are.\nReply with JSON {\"lines\": [...]} with exactly the same number of lines, in the same order.\nExample input: ${JSON.stringify({ lines: EX.map(clean) })}\nExample output: ${JSON.stringify({ lines: EX })}`;\nconst retry = problems.length > 0 && attempt < MAX_ATTEMPTS;\nreturn { json: {\n  story, attempt, retry, words, seconds, problems, warnings, lines, style,\n  harakat: ADD_HARAKAT && problems.length === 0,\n  harakat_body: { model: HARAKAT_MODEL, stream: false, think: false, format: 'json', options: { temperature: 0, num_ctx: 8192 }, system: harakatSystem, prompt: JSON.stringify({ lines }) },\n  previous: raw, feedback: problems.join('\\n- '), draft: d\n} };\n"
+      },
+      "name": "Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6528,
+        -448
+      ],
+      "id": "e3909484-5d54-49b3-99aa-1ffc192fc1d2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.retry }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Retry?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6736,
+        -448
+      ],
+      "id": "2aa9f731-944e-41b3-b4d9-2dfeae3620aa"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.harakat }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Harakat?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6944,
+        -336
+      ],
+      "id": "62271c03-aea6-4cb6-b800-9f1c022bdeb3"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:11434/api/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.harakat_body) }}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "name": "Harakat",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7152,
+        -448
+      ],
+      "id": "0414dcb7-f463-43c5-8965-e0dcf99be65b",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Keeps a line with harakat only if removing the harakat gives back exactly the same words.\n// So the harakat model can never change the script. A line that fails stays without harakat.\nconst c = $('Check').item.json;\nconst norm = s => String(s).replace(/[ً-ْٰ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/\\s+/g, ' ').trim();\nlet out = null;\ntry { out = JSON.parse($json.response).lines; } catch (e) {}\nlet good = 0;\nconst lines_tts = c.lines.map((line, i) => {\n  const t = Array.isArray(out) ? String(out[i] ?? '').replace(/\\s+/g, ' ').trim() : '';\n  if (t && norm(t) === norm(line)) { good++; return t; }\n  return line;\n});\nreturn { json: { ...c, lines_tts, harakat_ok: good + '/' + c.lines.length } };\n"
+      },
+      "name": "Verify",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7360,
+        -448
+      ],
+      "id": "b6241c8c-99ad-4608-bb15-6e1f7fc88db1"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const j = $json, d = j.draft || {};\nconst lines = j.lines_tts || j.lines || [];\nreturn { json: {\n  ...j.story,\n  status: j.problems.length ? 'fix' : 'ok',\n  problems: j.problems,\n  warnings: j.warnings,\n  attempts: j.attempt,\n  words: j.words,\n  seconds: j.seconds,\n  harakat_ok: j.harakat_ok || 'skipped',\n  tts: lines.length ? j.style + '\\n\\nTEXT:\\n' + lines.join('\\n') : '',\n  caption: String(d.caption || ''),\n  hashtags: Array.isArray(d.hashtags) ? d.hashtags.join(' ') : '',\n  evidence: Array.isArray(d.evidence) ? d.evidence.length : 0,\n  raw: j.draft ? '' : String(j.previous || '').slice(0, 300)\n} };\n"
+      },
+      "name": "Done",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7568,
+        -336
+      ],
+      "id": "105608d7-6600-41b3-ae87-c62de1f924f1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst scripts = $input.all().map(i => i.json);\nconst top = $('Top').all().map(i => i.json);\nconst done = new Set(scripts.map(s => s.url));\nconst ok = scripts.filter(s => s.status === 'ok').length;\nconst messages = [`🗞️ <b>3lach.ai · ${$now.setZone('Africa/Casablanca').toFormat('yyyy-MM-dd')}</b>\\n🎬 ${scripts.length} scripts (${ok} ✅) · 💡 ${top.length - done.size} ideas\\nWrek ✅ Approve t7t script bach it-sawb l-audio. Bghiti tbdl chi 7aja: dir Reply b l-text kaml m9ad.`];\nscripts.forEach((r, i) => {\n  messages.push([\n    `🎬 <b>${i + 1}/${scripts.length}</b> · [${r.score}] ${esc(r.category)} · ${esc(r.publisher)}${r.trusted ? '' : ' ⚠️ source not on the trusted list'}${r.repeat ? ' · ♻️ repeat' : ''}`,\n    `<b>${esc(r.title)}</b>`,\n    r.status === 'ok' ? '✅ daz l-checks. Sme3 l-audio 9bel ma tnchr' : '❌ ' + esc(r.problems.join(' | ')),\n    `⏱️ ~${r.seconds}s · ${r.words} words · 🔁 ${r.attempts} tries · harakat ${esc(r.harakat_ok)}`,\n    `${r.article ? '📄 qrit l-article kaml' : '📄 ghir snippet dyal RSS (khbar qsir)'} · 🧾 ${r.evidence} quotes mn source`,\n    r.caption ? `💬 ${esc(r.caption)}` : '',\n    esc(r.hashtags),\n    r.warnings?.length ? '⚠️ ' + esc(r.warnings.join(' | ')) : '',\n    r.check ? '🔎 ' + esc(r.check) : '',\n    esc(r.url) + (r.also?.length ? ` (+${r.also.length} other sources)` : ''),\n    r.raw ? `<code>${esc(r.raw)}</code>` : ''\n  ].filter(Boolean).join('\\n'));\n  if (r.tts) messages.push({ approve: true, text: '<pre>' + esc(r.tts.slice(0, 3600)) + '</pre>' });\n});\nconst rest = top.filter(r => !done.has(r.url)).map(r =>\n  `[${r.score}] ${esc(r.category)} · ${esc(r.title)}\\n${esc(r.hook_darija)}${r.hook_warning ? '\\n⚠️ ' + esc(r.hook_warning) : ''}\\n${esc(r.url)}`);\nconst first = top[0] || {};\nrest.push(`scored ${esc(first.scored)} · failed batches ${esc(first.failed_batches)} · failed sources: ${esc(first.failed_sources)}`);\n// Telegram limit is 4096 characters per message\nlet box = '💡 <b>Other ideas (no script)</b>\\n\\n';\nfor (const b of rest) {\n  if ((box + b).length > 3800) { messages.push(box); box = ''; }\n  box += b + '\\n\\n';\n}\nmessages.push(box);\nreturn messages.map(m => ({ json: typeof m === 'string' ? { text: m, approve: false } : m }));\n"
+      },
+      "name": "Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5712,
+        -128
+      ],
+      "id": "ccde1270-53e1-4767-9f44-be31ca72e050"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', text: $json.text, parse_mode: 'HTML', disable_web_page_preview: true, ...($json.approve ? { reply_markup: { inline_keyboard: [[{ text: '✅ Approve', callback_data: 'voice' }]] } } : {}) }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1100
+            }
+          }
+        }
+      },
+      "id": "afa51e9c-be28-47c4-b6d4-476079f8fae2",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5920,
+        -128
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "3f20ea86-9184-4761-a154-def0d726bf40",
+      "name": "Check clicks",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/getUpdates?timeout=0",
+        "options": {}
+      },
+      "id": "86545d3e-cf24-4605-9464-fe365920c9ff",
+      "name": "Get updates",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2896,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ME = 7994050999; // only this Telegram user\nconst updates = $json.result || [];\nif (!updates.length) return [];\nconst jobs = [];   // TTS jobs (unchanged behaviour of the current workflow)\nconst reel = [];   // reel actions for the local service (127.0.0.1:8787)\nconst ACT = { ap: 'approve', cx: 'cancel', rd: 'redo', rt: 'retry', ac: 'approve',\n  vr: 'visuals/render', vd: 'visuals/redo', vl: 'visuals/library', vb: 'visuals/bespoke', vc: 'visuals/classic' };\nconst ACK = { ap: '✅ approved', cx: '🛑 cancelled', rd: '🔁 back to review', rt: '🔁 retry', ac: '🎞️ classic',\n  vr: '✅ render', vd: '🔁 redo visuels', vl: '📚 library', vb: '⏳ bespoke', vc: '🎞️ classic' };\n// a contact sheet is recognised by ITS OWN buttons (vr/vd/vl:<job>:<rev>) or its first line \"🎨 Visuals · <job> · rev <n>\"\nfunction sheetOf(msg) {\n  if (!msg) return null;\n  const btns = (msg.reply_markup?.inline_keyboard || []).flat().map(b => b.callback_data || '');\n  for (const d of btns) {\n    const m = /^(vr|vd|vl|vb|vc):(-?\\d+-\\d+):(\\d+)$/.exec(d);\n    if (m) return { job: m[2], rev: Number(m[3]) };\n  }\n  const h = /^(?:🎨|⏸️) Visuals · (-?\\d+-\\d+) · rev (\\d+)/.exec(String(msg.text || msg.caption || ''));\n  return h ? { job: h[1], rev: Number(h[2]) } : null;\n}\n// a review message is recognised by ITS OWN buttons (ap/cx:<job>:<rev>) or its first line \"🎬 Reel · <job> · rev <n>\"\nfunction reviewOf(msg) {\n  if (!msg) return null;\n  const btns = (msg.reply_markup?.inline_keyboard || []).flat().map(b => b.callback_data || '');\n  for (const d of btns) {\n    const m = /^(ap|cx):(-?\\d+-\\d+):(\\d+)$/.exec(d);\n    if (m) return { job: m[2], rev: Number(m[3]) };\n  }\n  const t = String(msg.text || msg.caption || '');\n  const h = /^🎬 Reel · (-?\\d+-\\d+) · rev (\\d+)/.exec(t);\n  return h ? { job: h[1], rev: Number(h[2]) } : null;\n}\nfor (const u of updates) {\n  const cb = u.callback_query, m = u.message;\n  // ---- buttons\n  if (cb) {\n    if (cb.from.id !== ME) continue;\n    if (cb.data === 'rl') {           // 🎬 Reel under a voice\n      reel.push({ action: 'create', callback_id: cb.id, ack: '🎬 Reel: bdina', method: 'POST', path: '/jobs',\n        body: { chat_id: cb.message.chat.id, audio_message_id: cb.message.message_id } });\n      continue;\n    }\n    const a = /^(ap|cx|rd|rt|ac|vr|vd|vl|vb|vc):(-?\\d+-\\d+):(\\d+)$/.exec(cb.data || '');\n    if (a) {\n      const body = a[1] === 'ac' ? { rev: Number(a[3]), engine: 'classic' } : { rev: Number(a[3]) };\n      reel.push({ action: ACT[a[1]], callback_id: cb.id, ack: ACK[a[1]], method: 'POST', path: `/jobs/${a[2]}/${ACT[a[1]]}`, body, job: a[2] });\n      continue;\n    }\n    if (cb.data !== 'voice') continue;\n  }\n  // ---- messages\n  if (m && m.from.id === ME && m.text === '/reels') { reel.push({ action: 'list', method: 'GET', path: '/jobs' }); continue; }\n  if (m && m.from.id === ME && m.reply_to_message && m.text) {\n    const sh = sheetOf(m.reply_to_message);\n    if (sh) {                         // reply to a contact sheet: redo the visuals with this owner note, NEVER a TTS job\n      reel.push({ action: 'visuals/redo', method: 'POST', path: `/jobs/${sh.job}/visuals/redo`, body: { rev: sh.rev, note: m.text }, job: sh.job });\n      continue;\n    }\n    const r = reviewOf(m.reply_to_message);\n    if (r) {                          // reply to a review: on-screen text edits, NEVER a TTS job\n      reel.push({ action: 'edit', method: 'POST', path: `/jobs/${r.job}/edits`, body: { rev: r.rev, text: m.text }, job: r.job });\n      continue;\n    }\n  }\n  // ---- TTS (same as the current workflow)\n  let source, custom = '', callback_id = '';\n  if (cb && cb.from.id === ME && cb.data === 'voice') { source = cb.message; callback_id = cb.id; }\n  else if (m && m.from.id === ME && m.reply_to_message && m.text) { source = m.reply_to_message; custom = m.text; }\n  else continue;\n  const parts = String(source?.text || '').split('\\n\\nTEXT:\\n');\n  if (parts.length !== 2) continue; // not a script message\n  // Gemini 3.8 TTS: delivery goes in \"style\", \"text\" is read word for word\n  const style = parts[0].replace(/^STYLE \\(Voice: Puck\\):\\s*/, '').replace(/Read only the text below.*?Darija\\.\\s*/, 'Speak in Moroccan Darija. ')\n    .replace(/\\s*After the very last word.*$/, '');\n  const text = custom.includes('TEXT:') ? custom.split('TEXT:')[1].trim() : (custom || parts[1]).trim();\n  if (jobs.some(j => j.message_id === source.message_id && j.text === text + ' <short pause>')) continue; // double tap\n  jobs.push({ callback_id, message_id: source.message_id, style, text: text + ' <short pause>', edited: !!custom });\n}\nreturn [{ json: { offset: updates.at(-1).update_id + 1, jobs, reel } }];\n"
+      },
+      "id": "b725e4a5-39f7-4e76-886f-25d6a9b213cf",
+      "name": "Parse",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/getUpdates?offset={{ $json.offset }}&limit=1&timeout=0",
+        "options": {}
+      },
+      "id": "c3dbbee4-efb0-46b3-af11-189f1f3b1676",
+      "name": "Confirm",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3328,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $('Parse').first().json.jobs.map(json => ({ json }));"
+      },
+      "id": "e729942a-23c9-43ba-bc6f-b7b7719186bc",
+      "name": "Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3552,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/answerCallbackQuery",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ callback_query_id: $json.callback_id, text: '⏳ كنصاوب الصوت…' }) }}",
+        "options": {}
+      },
+      "id": "8cd30928-20b3-43c0-a19f-9a8fb053e74a",
+      "name": "Ack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3776,
+        320
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ role: 'user', parts: [{ text: $('Jobs').all()[$itemIndex].json.text, speech_metadata: { style: $('Jobs').all()[$itemIndex].json.style } }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: 'Puck' } } } }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 20000
+            }
+          },
+          "timeout": 180000
+        }
+      },
+      "id": "89ff4803-7d8a-485d-8a6b-ca187a96bd3c",
+      "name": "Gemini TTS",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4000,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "18XGUaAd3AHDaVSE",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $('Jobs').all().map(i => i.json);\nreturn $input.all().map((item, i) => {\n  const audio = item.json.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData;\n  const j = jobs[i];\n  if (!audio?.data) return { json: { ok: false, message_id: j.message_id, error: JSON.stringify(item.json.error ?? item.json).slice(0, 500) } };\n  return { json: { ok: true, message_id: j.message_id, caption: j.edited ? '🎙️ text m9ad' : '🎙️ approved' }, binary: { data: {\n    data: audio.data, mimeType: 'audio/wav', fileExtension: 'wav', fileName: '3lach-' + j.message_id + '.wav' } } };\n});"
+      },
+      "id": "0c256e74-a104-41c6-864a-37f1a8e4027b",
+      "name": "To audio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4208,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "31ab4d65-6548-4b37-b804-79ada7e9703a",
+      "name": "Audio ok?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4432,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "7994050999",
+        "binaryData": true,
+        "additionalFields": {
+          "caption": "={{ $json.caption }}",
+          "reply_to_message_id": "={{ $json.message_id }}"
+        }
+      },
+      "id": "a57cf20a-4e24-417e-8a2d-cf9a41e4fa39",
+      "name": "Send audio",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4656,
+        224
+      ],
+      "webhookId": "456c4c2d-3989-4b5d-a524-5eec4b1473f0",
+      "credentials": {
+        "telegramApi": {
+          "id": "WU8OotD0o68O0Iwx",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/editMessageReplyMarkup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', message_id: $('Audio ok?').all()[$itemIndex].json.message_id, reply_markup: { inline_keyboard: [[{ text: '🎙️ الصوت وصل · وركي باش تعاودو', callback_data: 'voice' }]] } }) }}",
+        "options": {}
+      },
+      "id": "4b356b20-4ce9-46c5-ab0c-c94049fdd4e3",
+      "name": "Remove button",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4880,
+        224
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "7994050999",
+        "text": "=❌ Ma t-sawbch l-audio. 3awd wrek Approve.\n{{ $json.error.replace(/[<>&_*`\\[]/g, ' ') }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "21a46921-64a3-4a9b-b2f5-324d1f783533",
+      "name": "Send error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4656,
+        448
+      ],
+      "webhookId": "49ff9406-4857-4ea4-9ce1-963f8be4d0e3",
+      "credentials": {
+        "telegramApi": {
+          "id": "WU8OotD0o68O0Iwx",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', text: '✅ Approved. الـrequest مشات لـGemini، تسنى الصوت…', reply_parameters: { message_id: $('Jobs').all()[$itemIndex].json.message_id } }) }}",
+        "options": {}
+      },
+      "id": "bef65174-6bb8-4ffe-8bf8-125aa05ecca0",
+      "name": "Notify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3776,
+        496
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/editMessageReplyMarkup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', message_id: $('Jobs').all()[$itemIndex].json.message_id, reply_markup: { inline_keyboard: [[{ text: '⏳ كيتصاوب الصوت…', callback_data: 'busy' }]] } }) }}",
+        "options": {}
+      },
+      "id": "8b360d03-8f90-4e01-bdb8-52825174ea0e",
+      "name": "Mark busy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3888,
+        688
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/editMessageReplyMarkup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', message_id: $json.message_id, reply_markup: { inline_keyboard: [[{ text: '❌ ما نجحش · عاود Approve', callback_data: 'voice' }]] } }) }}",
+        "options": {}
+      },
+      "id": "053bb72c-757e-4ae3-9ea8-9305dc61bee9",
+      "name": "Reset button",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4880,
+        448
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "return ($('Parse').first().json.reel || []).map(json => ({ json }));"
+      },
+      "id": "95b36a8a-6c2b-4a9c-8894-4824ac5ef347",
+      "name": "Reel actions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3548,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3dc20203-1a52-46a2-9702-9a1917c5e440",
+              "leftValue": "={{ !!$json.callback_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "001ae495-4dd8-4e31-a4b5-07d1500b211b",
+      "name": "Has callback?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3768,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/answerCallbackQuery",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ callback_query_id: $json.callback_id, text: $json.ack || '👌' }) }}",
+        "options": {}
+      },
+      "id": "e4c5ab7b-5127-4b17-b6a6-86887bd27473",
+      "name": "Ack reel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3988,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "={{ $('Reel actions').item.json.method }}",
+        "url": "={{ 'http://127.0.0.1:8787' + $('Reel actions').item.json.path }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-3lach",
+              "value": "reel"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($('Reel actions').item.json.body || {}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "a5e9674b-0b51-44a9-932c-cceded7c65f8",
+      "name": "Call service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4208,
+        580
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// answer of the local service to a button/reply: tell the owner only what needs telling\nconst out = [];\nconst clamp = (s) => { const t = String(s || ''); return t.length > 3900 ? t.slice(0, 3900) + ' …' : t; };\nfor (const [i, it] of $input.all().entries()) {\n  const a = $('Reel actions').itemMatching(i)?.json || {};\n  const code = it.json.statusCode, body = it.json.body || {};\n  if (a.action === 'list' && code === 200) {\n    const rows = (body.jobs || []).map(j => `${j.id} · ${j.state} · rev ${j.rev}${j.step ? ' · ' + j.step : ''}`);\n    out.push({ json: { text: rows.length ? '🎬 Reels:\\n' + rows.join('\\n') : '🎬 ma kayn ta reel' } });\n  } else if (code === undefined || code === 0 || it.json.error) {\n    out.push({ json: { text: '❌ service 127.0.0.1:8787 ma jawbch (wach khddam?)' } });\n  } else if (code >= 300 && code !== 422) {   // 422 (edit errors) arrive as an event with details\n    out.push({ json: { text: `⚠️ ${a.action || 'reel'}: ${body.detail || body.error || code}` } });\n  }\n}\nreturn out.map(o => ({ json: { text: clamp(o.json.text) } }));\n"
+      },
+      "id": "54bb87a9-e929-439d-ab09-2403f473e5c2",
+      "name": "Service reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4428,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', text: $json.text }) }}",
+        "options": {}
+      },
+      "id": "7dc1bb94-5715-4a86-ab8d-1ca94beb9e14",
+      "name": "Tell owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4648,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// after \"Send audio\" (and \"Remove button\"): the audio message id + the exact TTS text + the audio binary, for POST /scripts\nconst ME = 7994050999;\nconst sent = $('Send audio').all();\nconst oks = $('Audio ok?').all();\nconst jobs = $('Jobs').all().map(i => i.json);\nreturn sent.map((item, i) => {\n  const src = oks[i];\n  const job = jobs.find(j => j.message_id === src.json.message_id) || {};\n  const audioId = item.json.result?.message_id ?? item.json.message_id;\n  return { json: { chat_id: ME, audio_message_id: audioId, script: String(job.text || '').replace(' <short pause>', '') }, binary: src.binary };\n});\n"
+      },
+      "id": "c51feecb-935a-4f5c-834d-dc49e52598a5",
+      "name": "Reel input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5096,
+        424
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/scripts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-3lach",
+              "value": "reel"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "={{ $json.chat_id }}"
+            },
+            {
+              "name": "audio_message_id",
+              "value": "={{ $json.audio_message_id }}"
+            },
+            {
+              "name": "script",
+              "value": "={{ $json.script }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "audio",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "690d9e08-3ea0-4405-bbd8-e50c2a85df34",
+      "name": "Store script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5316,
+        424
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "15c0496d-bd92-4052-99d7-14730e99fe37",
+              "leftValue": "={{ $json.statusCode === 200 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "69833143-c62b-4813-9b40-a39c6bb5b16d",
+      "name": "Stored?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5536,
+        424
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/editMessageReplyMarkup",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', message_id: $('Reel input').item.json.audio_message_id, reply_markup: { inline_keyboard: [[{ text: '🎬 Reel', callback_data: 'rl' }]] } }) }}",
+        "options": {}
+      },
+      "id": "16ae85dc-f22d-4bda-9a95-92b501c6b29a",
+      "name": "Reel button",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5756,
+        324
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: '7994050999', text: '⚠️ script ma t-stockach f service (' + ($json.statusCode || 'tafi') + '): ma kaynch 🎬 Reel l had l-voice.', reply_parameters: { message_id: $('Reel input').item.json.audio_message_id, allow_sending_without_reply: true } }) }}",
+        "options": {}
+      },
+      "id": "d0de549c-1ac1-4bff-a147-5232bbebd6d7",
+      "name": "Store failed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5756,
+        524
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "seconds",
+              "secondsInterval": 10
+            }
+          ]
+        }
+      },
+      "id": "f20b0002-e51b-4814-958a-96034e274137",
+      "name": "Reel events",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8787/events",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-3lach",
+              "value": "reel"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "263fab75-9574-4d48-bac6-90d4bc180b28",
+      "name": "Get events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2892,
+        1020
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// GET /events gives ONE event (or nothing), already shaped for Telegram by the service.\n// One event = one Telegram message. \"seq\" is acked only after that message is sent.\nconst ev = $json.event;\nif (!ev || !ev.telegram) return [];          // nothing to send, or the service is down (no stop, no error)\nconst m = ev.telegram;\nconst u16 = (s) => [...String(s || '')].reduce((n, ch) => n + (ch.codePointAt(0) > 0xffff ? 2 : 1), 0);\nconst clamp = (s, n) => { let t = String(s || ''); while (u16(t) > n) t = t.slice(0, -Math.max(1, Math.ceil((u16(t) - n) / 2))); return t; };\nconst out = { seq: ev.seq, method: m.method, reply_markup: m.reply_markup || null, reply_parameters: m.reply_parameters || null };\nif (m.file) Object.assign(out, { file: m.file, field: m.field, caption: clamp(m.caption, 1024) });\nelse out.text = clamp(m.text, 4096);\nreturn [{ json: out }];\n"
+      },
+      "id": "9196cf34-eae8-4ce9-9c52-6505478cf3eb",
+      "name": "Events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3112,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "847d0db0-bdb8-40e4-8189-1dc247635456",
+              "leftValue": "={{ !!$json.file }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7b8eb0bf-28d8-4dcc-a101-edbc57c00ca2",
+      "name": "Needs file?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3332,
+        1020
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8787' + $json.file }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-3lach",
+              "value": "reel"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "8d89f2ef-b7ae-4f44-b83d-451c927458bf",
+      "name": "Fetch file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3552,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://api.telegram.org/bot' + $env.TELEGRAM_BOT_TOKEN + '/' + $('Events').item.json.method }}",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "chat_id",
+              "value": "7994050999"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('Events').item.json.caption }}"
+            },
+            {
+              "name": "reply_markup",
+              "value": "={{ JSON.stringify($('Events').item.json.reply_markup || {}) }}"
+            },
+            {
+              "name": "reply_parameters",
+              "value": "={{ JSON.stringify($('Events').item.json.reply_parameters || {}) }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "={{ $('Events').item.json.field }}",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8d047253-2eaf-4113-9791-99e9db598ec4",
+      "name": "Send file",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3772,
+        920
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.fromEntries(Object.entries({ chat_id: '7994050999', text: $('Events').item.json.text, reply_markup: $('Events').item.json.reply_markup, reply_parameters: $('Events').item.json.reply_parameters }).filter(([k, v]) => v !== null && v !== undefined))) }}",
+        "options": {}
+      },
+      "id": "0850143a-d03a-45c6-8ca0-7cfd1a800af6",
+      "name": "Send text",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3552,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8787/events/ack",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-3lach",
+              "value": "reel"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ seq: $('Events').item.json.seq }) }}",
+        "options": {}
+      },
+      "id": "4eb19e1f-b4ea-4454-962b-193d59b399ca",
+      "name": "Ack event",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3992,
+        1020
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Bleeping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day 10:00": {
+      "main": [
+        [
+          {
+            "node": "Bleeping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bleeping": {
+      "main": [
+        [
+          {
+            "node": "HackerNewsSec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HackerNewsSec": {
+      "main": [
+        [
+          {
+            "node": "Verge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verge": {
+      "main": [
+        [
+          {
+            "node": "HNbuzz",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HNbuzz": {
+      "main": [
+        [
+          {
+            "node": "MarocFR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MarocFR": {
+      "main": [
+        [
+          {
+            "node": "Wait 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MarocAR": {
+      "main": [
+        [
+          {
+            "node": "Wait 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI_EN": {
+      "main": [
+        [
+          {
+            "node": "Wait 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI_MA": {
+      "main": [
+        [
+          {
+            "node": "VergeAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VergeAI": {
+      "main": [
+        [
+          {
+            "node": "Collect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1": {
+      "main": [
+        [
+          {
+            "node": "MarocAR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2": {
+      "main": [
+        [
+          {
+            "node": "AI_EN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 3": {
+      "main": [
+        [
+          {
+            "node": "AI_MA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect": {
+      "main": [
+        [
+          {
+            "node": "Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score": {
+      "main": [
+        [
+          {
+            "node": "Top",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Top": {
+      "main": [
+        [
+          {
+            "node": "Pick",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick": {
+      "main": [
+        [
+          {
+            "node": "Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop": {
+      "main": [
+        [
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch": {
+      "main": [
+        [
+          {
+            "node": "Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract": {
+      "main": [
+        [
+          {
+            "node": "Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt": {
+      "main": [
+        [
+          {
+            "node": "Write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write": {
+      "main": [
+        [
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check": {
+      "main": [
+        [
+          {
+            "node": "Retry?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retry?": {
+      "main": [
+        [
+          {
+            "node": "Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Harakat?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Harakat?": {
+      "main": [
+        [
+          {
+            "node": "Harakat",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Harakat": {
+      "main": [
+        [
+          {
+            "node": "Verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Done": {
+      "main": [
+        [
+          {
+            "node": "Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get updates": {
+      "main": [
+        [
+          {
+            "node": "Parse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse": {
+      "main": [
+        [
+          {
+            "node": "Confirm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm": {
+      "main": [
+        [
+          {
+            "node": "Jobs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reel actions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jobs": {
+      "main": [
+        [
+          {
+            "node": "Ack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack": {
+      "main": [
+        [
+          {
+            "node": "Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini TTS": {
+      "main": [
+        [
+          {
+            "node": "To audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To audio": {
+      "main": [
+        [
+          {
+            "node": "Audio ok?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Audio ok?": {
+      "main": [
+        [
+          {
+            "node": "Send audio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send error",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reset button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send audio": {
+      "main": [
+        [
+          {
+            "node": "Remove button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check clicks": {
+      "main": [
+        [
+          {
+            "node": "Get updates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify": {
+      "main": [
+        [
+          {
+            "node": "Mark busy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark busy": {
+      "main": [
+        [
+          {
+            "node": "Gemini TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel actions": {
+      "main": [
+        [
+          {
+            "node": "Has callback?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has callback?": {
+      "main": [
+        [
+          {
+            "node": "Ack reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ack reel": {
+      "main": [
+        [
+          {
+            "node": "Call service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call service": {
+      "main": [
+        [
+          {
+            "node": "Service reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service reply": {
+      "main": [
+        [
+          {
+            "node": "Tell owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove button": {
+      "main": [
+        [
+          {
+            "node": "Reel input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel input": {
+      "main": [
+        [
+          {
+            "node": "Store script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store script": {
+      "main": [
+        [
+          {
+            "node": "Stored?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stored?": {
+      "main": [
+        [
+          {
+            "node": "Reel button",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Store failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reel events": {
+      "main": [
+        [
+          {
+            "node": "Get events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get events": {
+      "main": [
+        [
+          {
+            "node": "Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Events": {
+      "main": [
+        [
+          {
+            "node": "Needs file?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs file?": {
+      "main": [
+        [
+          {
+            "node": "Fetch file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch file": {
+      "main": [
+        [
+          {
+            "node": "Send file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send file": {
+      "main": [
+        [
+          {
+            "node": "Ack event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send text": {
+      "main": [
+        [
+          {
+            "node": "Ack event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": {
+    "global": {
+      "sent": [
+        {
+          "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+          "title": "android malware targets 182 banks and uses ai to find victims with the most money",
+          "at": 1796032939409
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+          "title": "new balance japan suffers breach exposing 3 7 million customer records",
+          "at": 1796032939409
+        },
+        {
+          "url": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+          "title": "easydns data breach exposes customer personal info aws keys",
+          "at": 1796032939409
+        }
+      ]
+    }
+  },
+  "meta": null,
+  "nodeGroups": [],
+  "versionId": "fcf8e41b-d359-517a-97be-2f9cdd4ba176",
+  "activeVersionId": "66503ff3-c4ad-41fa-bc38-fc83bf7df34b",
+  "versionCounter": 26,
+  "sourceWorkflowId": null,
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}
