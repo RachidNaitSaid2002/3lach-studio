@@ -1,4 +1,11 @@
 {
  "model": "claude-opus-5-5",
- "effort": "medium"
+ "effort": "medium",
+ "writer": {
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "daily_limit": 6,
+  "calls_per_story": 2,
+  "timeout_s": 300
+ }
 }

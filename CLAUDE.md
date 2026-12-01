@@ -10,9 +10,10 @@ Linux, RTX 3070 8GB, Docker, Python 3.14 (use uv with 3.12 for ML packages), Oll
 n8n in Docker with network_mode: host (~/ai-workspace). Disk space is limited: check `df -h` before downloading models.
 
 ## Rules
-- Rendering (Remotion -> MP4) stays fully local, deterministic and offline. Claude may be called only before rendering,
-  in bespoke mode, after the owner approved script, voice and screen.txt, sandboxed to the job folder; its code must pass
-  every check and the owner's contact-sheet approval. Library mode needs no Claude. (approved by the owner, 2026-11-29)
+- Rendering (Remotion -> MP4) stays fully local, deterministic and offline. Claude may be called only before rendering, in two cases:
+  (1) Bespoke mode: after the owner approved script, voice and screen.txt, sandboxed to the job folder; its code must pass every check and the owner's contact-sheet approval.
+  (2) Script fallback writer: only when the Gemini API is unavailable (503 or 429 after the waits, our daily cap, timeout or API error), never because the checks refused a script. `claude -p` runs in the same sandbox with no tools and no project files, sources passed as data, with the same prompt, schema and checks as Gemini, at most 6 scripts a day (one request + one repair each). The owner approves the script in Telegram before any voice.
+  Library mode needs no Claude. (Approved by the owner 2026-11-29; script fallback approved 2026-12-01.)
 - Run GPU steps one after another (8GB VRAM).
 - Never invent facts: on-screen text and numbers come only from the approved script and its source.
 - Never read, print or commit secrets (telegram.env, API keys, tokens).

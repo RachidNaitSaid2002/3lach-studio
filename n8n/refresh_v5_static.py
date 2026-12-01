@@ -7,6 +7,7 @@ import json, pathlib, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 V5 = HERE / "3lach-all-in-one-reel-v5.json"
+V6 = HERE / "3lach-all-in-one-reel-v6.json"
 CT = "ai-workspace-n8n-1"
 V5_NAME = "3lach - All in one (reel v5)"
 
@@ -47,9 +48,15 @@ def export_all():
         subprocess.run(["docker", "exec", CT, "rm", "-f", tmp], capture_output=True)
 
 
+def write_memory(target, g):
+    w = json.loads(target.read_text())
+    w["staticData"] = {"global": g}  # only the Pick memory (+ quota counters); schedule-trigger state is rebuilt on activation
+    target.write_text(json.dumps(w, ensure_ascii=False, indent=2))
+
+
 if __name__ == "__main__":
+    # --v6: the same merged memory into the v6 JSON (switch v5 -> v6); default: into the v5 JSON (re-import / rollback)
+    target = V6 if "--v6" in sys.argv else V5
     g, info = merged_memory(export_all())
-    v5 = json.loads(V5.read_text())
-    v5["staticData"] = {"global": g}  # only the Pick memory; schedule-trigger state is rebuilt by n8n on activation
-    V5.write_text(json.dumps(v5, ensure_ascii=False, indent=2))
-    print("v5 staticData.global <-", info)
+    write_memory(target, g)
+    print(f"{target.name} staticData.global <-", info)

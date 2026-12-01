@@ -29,8 +29,55 @@ HELP = """# 3lach.ai — on-screen text of this reel. Nothing is rendered before
 # - Edit freely: digits, units, shorter wording. YOUR text is the only text allowed outside the script.
 # - Write "-" to show nothing for a field. A scene without headline shows a visual + big captions.
 # - "said:" is what the voice says in that scene (reference only). Do not edit the [seg ...] lines.
+# - "cover:" is the title of the cover image (3-6 words, no harakat, only facts of the script).
 # - When it is right, change the status line below to:  status: approved
 """
+
+
+def initial_cover(job, gen=None):
+    """cover title proposed with the script (writer "cover_title", job/cover.json) if it passes the checks; else the
+    hook title of the reel when it is a 3-6 word sentence; else nothing (the owner writes one)"""
+    import cover
+    job = pathlib.Path(job)
+    script = (job / "script.txt").read_text()
+    meta = json.loads((job / "cover.json").read_text()) if (job / "cover.json").exists() else {}
+    cands = [meta.get("cover_title") or ""]
+    gen = gen or json.loads((job / "screen.generated.json").read_text())
+    cands += [sc["fields"].get("big") or "" for sc in gen["scenes"] if sc["type"] == "HookTitle"]
+    for c in cands:
+        c = _n(c)
+        if c and not cover.title_problems(c, script, meta.get("numbers") or []):
+            return c
+    return ""
+
+
+def cover_title(job):
+    """the cover title in screen.txt ("" if none)"""
+    for raw in (pathlib.Path(job) / "screen.txt").read_text().splitlines():
+        m = re.match(r"^\s*cover\s*:\s*(.*)$", raw)
+        if m:
+            v = m.group(1).strip()
+            return "" if v == "-" else _n(v)
+        if raw.startswith("[seg"):
+            break
+    return ""
+
+
+def set_cover(job, title):
+    p = pathlib.Path(job) / "screen.txt"
+    t = p.read_text()
+    line = f"cover: {_n(title) or '-'}"
+    t2, n = re.subn(r"(?m)^cover:.*$", line, t, count=1)
+    if not n:
+        t2 = re.sub(r"(?m)^(status:.*)$", lambda m: m.group(1) + "\n" + line, t, count=1)
+    _write_atomic(p, t2)
+
+
+def cover_problems(job, title):
+    import cover
+    job = pathlib.Path(job)
+    meta = json.loads((job / "cover.json").read_text()) if (job / "cover.json").exists() else {}
+    return cover.title_problems(title, (job / "script.txt").read_text(), meta.get("numbers") or [])
 
 
 def _n(t):
@@ -40,7 +87,7 @@ def _n(t):
 def write(job):
     job = pathlib.Path(job)
     gen = json.loads((job / "screen.generated.json").read_text())
-    out = [HELP, "status: draft", ""]
+    out = [HELP, "status: draft", f"cover: {initial_cover(job, gen) or '-'}", ""]
     for sc in gen["scenes"]:
         out.append(f"[seg {sc['seg']:02d} | {sc['s']:.2f}-{sc['e']:.2f} s | {sc['type']}]")
         out.append(f"said: {sc['said']}")
@@ -279,8 +326,18 @@ def apply_edits(job, text):
     pre, blocks = _blocks(p.read_text())
     by_seg = {b["seg"]: b for b in blocks}
     ops, errors = [], []
+    new_cover = None
     for raw in (text or "").splitlines():
         if not raw.strip():
+            continue
+        mc = re.match(r"^\s*cover\s*:\s*(.*)$", raw, re.I)
+        if mc:
+            v = _n(mc.group(1))
+            pr = cover_problems(job, v) if v and v != "-" else []
+            if pr:
+                errors.append("cover: " + " | ".join(pr))
+            else:
+                new_cover = "" if v == "-" else v
             continue
         m = EDIT_LINE.match(raw)
         if not m:
@@ -327,6 +384,9 @@ def apply_edits(job, text):
                 b["fields"].append([key, val])
         applied.append(f"{b['seg']:02d} {key}{idx or ''}: {val or '-'}")
     _write_atomic(p, _dump(pre, blocks))
+    if new_cover is not None:
+        set_cover(job, new_cover)
+        applied.append(f"cover: {new_cover or '-'}")
     set_status(job, "draft")
     return applied, []
 
@@ -334,8 +394,8 @@ def apply_edits(job, text):
 def review_text(job, job_id, rev, limit=3500):
     """compact review for Telegram: one line per field, items numbered (item1, item2…)"""
     _, blocks = _blocks((pathlib.Path(job) / "screen.txt").read_text())
-    head = f"🎬 Reel · {job_id} · rev {rev}\nReply b ghir les lignes li bghiti tbddl: «06 headline: …», «03 item2: …», «-» = bla text.\n"
-    lines, n_items = [], {}
+    head = f"🎬 Reel · {job_id} · rev {rev}\nReply b ghir les lignes li bghiti tbddl: «06 headline: …», «03 item2: …», «cover: …», «-» = bla text.\n"
+    lines, n_items = [f"cover: {cover_title(job) or '- (ktb 3onwan dyal cover)'}"], {}
     for b in blocks:
         if b["type"] == "EndCard":
             continue

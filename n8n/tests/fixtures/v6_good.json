@@ -1,0 +1,159 @@
+{
+ "story": {
+  "title": "Anthropic says its next models could develop AI on their own",
+  "url": "https://example.com/a",
+  "publisher": "Example News",
+  "score": 8,
+  "category": "ai",
+  "trusted": true,
+  "also": [],
+  "sources": [
+   {
+    "id": "S1",
+    "publisher": "Example News",
+    "url": "https://example.com/a",
+    "kind": "article",
+    "text": "On November 2, Anthropic wrote in its stock market filing that its next models could soon start developing AI on their own, and that this carries risks. A robot building a smarter robot is the scenario the company describes. A year and a half ago Claude wrote only 1% of the code; now it writes 80%. In research, in February it did almost nothing; now Claude leads a quarter of the work. Two years ago Claude could work alone for 4 minutes; now 16 hours. In a test, 9 agents competed against 2 researchers: after a full week the researchers reached 23%, the agents reached 97%. Humans are now the bottleneck, because someone has to read everything. The company asks for brakes: the biggest AI companies should be able to pause together if things get out of control. These figures come from Anthropic itself and were not independently verified, and humans still review every step. Some critics say it is marketing before an IPO."
+   }
+  ]
+ },
+ "draft": {
+  "hook": "الشَّرِكَة اللِّي صَاوْبَاتْ Claude… خَايْفَة مْنْ Claude.",
+  "story": [
+   "نْهَارْ جُوجْ نُونْبْرْ، Anthropic كْتْبَاتْ فْوْرَاقْ البُورْصَة: المُودِيلَاتْ الجَّايِّينْ دْيَالْنَا، يْقْدْرُو قْرِيبْ يْوَلِّيوْ كَيْطَوّْرُو الـ AI بُوحْدْهُمْ. وْهَادْشِّي، فِيهْ خَطَرْ.",
+   "تْخَيَّلْ رُوبُو كَيْصَاوْبْ رُوبُو أَذْكَى مْنُّو. وْهَادَاكْ كَيْصَاوْبْ وَاحْدْ أَذْكَى مْنُّو. وْكُلّْ مَرَّة، كَيْمْشِي أَزْرْبْ… وْحْنَا غِيرْ كَنْتْفْرّْجُو.",
+   "الكُودْ: عَامْ وْنُصّْ قْبَلْ، Claude كَانْ كَيْكْتْبْ غِيرْ وَاحْدْ فَالْمِيَّة. دَابَا؟ تْمَانِينْ فَالْمِيَّة.",
+   "البَحْثْ: فْبْرَايْرْ، تْقْرِيبًا وَالُو. دَابَا، Claude هُوَ اللِّي كَيْقُودْ رْبْعْ الخْدْمَة.",
+   "وْشْحَالْ يْقْدْرْ يْخْدْمْ بُوحْدُو؟ قْبَلْ جُوجْ سْنِينْ، رْبْعَة دْ الدّْقَايْقْ. دَابَا… سْطَاشْ سَاعَة.",
+   "وْدَارُو تَجْرِبَة: تْسْعُودْ الـ agents ضِدّْ جُوجْ دْ البَاحْثِينْ. البَاحْثِينْ، سِيمَانَة كَامْلَة… تْلَاتَة وْعْشْرِينْ فَالْمِيَّة. الـ agents؟ سْبْعَة وْتْسْعِينْ."
+  ],
+  "why": "وْهْنَا الغَرِيبْ: الشَّرِكَة اللِّي كَتْبِيعْ لِيكْ السّْرْعَة… هِيَ اللِّي كَتْطْلْبْ الفْرَانَاتْ. كَتْقُولْ: خَاصّْ الشَّرِكَاتْ الكْبَارْ فْالعَالَمْ، يْقْدْرُو يْوَقّْفُو مْعَ بْعْضِيَاتْهُمْ، إِلَا خْرْجَاتْ الأُمُورْ مْنْ اليْدّْ.",
+  "but": "وَلَكِنْ رْدّْ البَالْ. هَادْ الأَرْقَامْ كَامْلِينْ مْنْ عَنْدْهُمْ، حْتَّى حْدّْ مَا تْحَقّْقْ مْنْهُمْ. وْبْنَادَمْ مَازَالْ كَيْرَاقْبْ كُلّْ خْطْوَة. وْكَايْنْ اللِّي كَيْقُولْ: هَادْشِّي غِيرْ مَارْكْتِينْغْ قْبَلْ البُورْصَة.",
+  "question": "وْنْتَا، تْخْلِّيهْ يْكْمّْلْ؟ وْلَّا تْجْبْدْ الفْرَانْ؟ قُولْهَا لِيَّا فَالكُومَنْتِيرْ.",
+  "share": "وْصِيفْطْ هَادْ الفِيدْيُو لْصَاحْبَكْ اللِّي كَيْبْرْمْجْ.",
+  "numbers": [
+   {
+    "spoken": "جُوجْ نُونْبْرْ",
+    "digits": "2",
+    "quote": "On November 2, Anthropic wrote",
+    "source": "S1"
+   },
+   {
+    "spoken": "وَاحْدْ فَالْمِيَّة",
+    "digits": "1",
+    "quote": "Claude wrote only 1% of the code",
+    "source": "S1"
+   },
+   {
+    "spoken": "تْمَانِينْ فَالْمِيَّة",
+    "digits": "80",
+    "quote": "now it writes 80%",
+    "source": "S1"
+   },
+   {
+    "spoken": "رْبْعَة دْ الدّْقَايْقْ",
+    "digits": "4",
+    "quote": "work alone for 4 minutes",
+    "source": "S1"
+   },
+   {
+    "spoken": "سْطَاشْ سَاعَة",
+    "digits": "16",
+    "quote": "now 16 hours",
+    "source": "S1"
+   },
+   {
+    "spoken": "تْسْعُودْ",
+    "digits": "9",
+    "quote": "9 agents competed against 2 researchers",
+    "source": "S1"
+   },
+   {
+    "spoken": "جُوجْ دْ البَاحْثِينْ",
+    "digits": "2",
+    "quote": "9 agents competed against 2 researchers",
+    "source": "S1"
+   },
+   {
+    "spoken": "تْلَاتَة وْعْشْرِينْ فَالْمِيَّة",
+    "digits": "23",
+    "quote": "the researchers reached 23%",
+    "source": "S1"
+   },
+   {
+    "spoken": "سْبْعَة وْتْسْعِينْ",
+    "digits": "97",
+    "quote": "the agents reached 97%",
+    "source": "S1"
+   }
+  ],
+  "evidence": [
+   {
+    "quote": "its next models could soon start developing AI on their own",
+    "source": "S1"
+   },
+   {
+    "quote": "were not independently verified",
+    "source": "S1"
+   }
+  ],
+  "style": {
+   "persona": "A Moroccan guy in his twenties telling a friend at a café something that freaked him out a little.",
+   "tones": [
+    {
+     "part": "hook",
+     "tone": "low and slow"
+    },
+    {
+     "part": "story",
+     "tone": "building excitement through the numbers"
+    },
+    {
+     "part": "why",
+     "tone": "ironic"
+    },
+    {
+     "part": "but",
+     "tone": "honest and calm"
+    },
+    {
+     "part": "question",
+     "tone": "playful"
+    },
+    {
+     "part": "share",
+     "tone": "warm and easy"
+    }
+   ],
+   "pronounce": [
+    {
+     "term": "Anthropic",
+     "say": "an-thro-pik"
+    },
+    {
+     "term": "Claude",
+     "say": "klod"
+    },
+    {
+     "term": "Gemini",
+     "say": "jemini"
+    }
+   ]
+  },
+  "caption": "الشركة اللي صاوبات Claude خايفة من Claude 🤖",
+  "hashtags": [
+   "#3lach",
+   "#AI",
+   "#Claude",
+   "#Anthropic",
+   "#tech",
+   "#المغرب",
+   "#دارجة",
+   "#agents"
+  ],
+  "sources_used": [
+   "S1"
+  ],
+  "cover_title": "الشركة اللي صاوبات Claude خايفة منو"
+ }
+}

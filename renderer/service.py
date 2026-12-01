@@ -171,11 +171,30 @@ def telegram(ev):
                 "caption": clamp(f"🎬 Reel · {job} · rev {rev} · screen.txt", CAPTION_MAX), "reply_markup": review_kb}
     if t == "done":
         eng = " · 🎞️ classic (fallback)" if ev.get("visuals") == "classic-fallback" else (" · " + ENGINE_NAME[ev["visuals"]]) if ev.get("visuals") in ENGINE_NAME else ""
-        cap = f"✅ Reel · {job} · rev {rev} · {ev.get('mb')} MB · {round(ev.get('duration') or 0)} s{eng}\n⚠️ Zid label \"AI\" f Instagram. Nashr manuel."
+        cap = f"✅ Reel · {job} · rev {rev} · {ev.get('mb')} MB · {round(ev.get('duration') or 0)} s{eng}\n⚠️ Zid label \"AI\" f Instagram. Nashr manuel.\n🖼️ Cover, 💬 caption w 📚 sources jayin mor had l-video."
         if ev.get("fallbacks"):
             cap += "\n" + "\n".join(_list(ev["fallbacks"], 3, 200))
         return {**base, "method": "sendVideo", "field": "video", "file": ev["video"], "caption": clamp(cap, CAPTION_MAX),
                 "reply_markup": {"inline_keyboard": [[{"text": "🔁 Redo", "callback_data": f"rd:{job}:{rev}"}]]}}
+    if t == "cover":
+        cap = f"🖼️ Cover · {job} · rev {rev}\n3onwan: {ev.get('title')}\nVisuel: {ev.get('scene')} ({ev.get('kind')})"
+        if not ev.get("ok"):
+            cap += "\n⚠️ check ma dazch: " + " | ".join(_list(ev.get("issues"), 3, 150))
+        cap += "\n↩️ Reply 3la had cover b 3onwan jdid (3–6 klmat) = cover jdid."
+        return {**base, "method": "sendDocument", "field": "document", "file": f"/jobs/{job}/cover.png", "caption": clamp(cap, CAPTION_MAX)}
+    if t == "cover_missing":
+        return {**base, "method": "sendMessage", "text": clamp(f"🖼️ Cover · {job} · rev {rev}\nMa kaynch 3onwan sali7 l cover.\n↩️ Reply 3la had message b 3onwan (3–6 klmat, jomla wad7a, ghir ma3loumat mn script).", TEXT_MAX)}
+    if t == "cover_error":
+        return {**base, "method": "sendMessage", "text": clamp("⚠️ 3onwan dyal cover ma tqblch:\n" + "\n".join("• " + x for x in _list(ev.get("errors"), 6, 200)), TEXT_MAX)}
+    if t == "caption":
+        txt = clamp(ev.get("text", ""), TEXT_MAX)
+        out = {**base, "method": "sendMessage", "text": txt, "entities": [{"type": "pre", "offset": 0, "length": u16(txt)}]}
+        return out
+    if t == "sources":
+        src = ev.get("sources") or []
+        rows = [f"{s.get('id', i + 1)} · {s.get('publisher', '')} ({s.get('kind', '')})\n{s.get('url', '')}" for i, s in enumerate(src)]
+        txt = f"📚 Sources · {job}\n" + ("\n".join(rows) if rows else "ma kaynin (had script ma jach mn v6)")
+        return {**base, "method": "sendMessage", "text": clamp(txt, TEXT_MAX), "link_preview_options": {"is_disabled": True}}
     if t == "failed":
         txt = f"❌ Reel {job} · {ev.get('step')}:\n" + "\n".join(_list(ev.get("errors"), 4, 400))
         return {**base, "method": "sendMessage", "text": clamp(txt, TEXT_MAX),
@@ -381,7 +400,65 @@ def run_bespoke_render(job_dir):
     return {"ok": True, "total_sec": round(time.time() - t0, 1), "output": {"mb": round(out.stat().st_size / 1e6, 1), "duration": dur}}
 
 
-RUNNER = {"fn": run_stage, "visuals": run_visuals, "bespoke_render": run_bespoke_render}
+COVER = HERE / "cover.py"
+
+
+def run_cover(job_dir, title):
+    """cover.png (Remotion still in the offline sandbox, no Claude) in its own process; returns cover.make() result"""
+    try:
+        r = subprocess.run([str(PYBIN), str(COVER), str(job_dir), title], capture_output=True, text=True, timeout=900)
+    except subprocess.TimeoutExpired:
+        return {"ok": False, "error": "cover took more than 15 min"}
+    try:
+        res = json.loads(r.stdout[r.stdout.index("{"):])
+    except ValueError:
+        return {"ok": False, "error": ((r.stderr or r.stdout or "").strip().splitlines() or ["cover failed"])[-1][:300]}
+    if r.returncode != 0 and res.get("problems"):
+        return {"ok": False, "error": " | ".join(res["problems"])}
+    return res
+
+
+RUNNER = {"fn": run_stage, "visuals": run_visuals, "bespoke_render": run_bespoke_render, "cover": run_cover}
+
+
+def cover_meta(jd):
+    p = jd / "cover.json"
+    try:
+        return json.loads(p.read_text()) if p.exists() else {}
+    except ValueError:
+        return {}
+
+
+def send_cover(job_id, rev):
+    """cover image (or a request for a title): never fails the reel, whatever happens"""
+    jd = JOBS / job_id
+    title = screen.cover_title(jd) if (jd / "screen.txt").exists() else ""
+    if not title:
+        emit(job_id, rev, "cover_missing")
+        return
+    res = RUNNER["cover"](jd, title)
+    if not (jd / "cover.png").exists() or res.get("error"):
+        emit(job_id, rev, "info", text=f"⚠️ cover ma tsawbatch: {res.get('error') or 'no cover.png'}")
+        emit(job_id, rev, "cover_missing")
+        return
+    emit(job_id, rev, "cover", title=title, ok=res.get("ok"), scene=res.get("scene"), kind=res.get("kind"),
+         issues=(res.get("check") or {}).get("issues", [])[:3], tried=res.get("tried", [])[:3])
+
+
+def publish_kit(job_id, rev):
+    """after the MP4: cover (document), caption (one code block), sources. Nothing is published to Instagram."""
+    import cover
+    jd = JOBS / job_id
+    try:
+        send_cover(job_id, rev)
+    except Exception as e:
+        emit(job_id, rev, "info", text=f"⚠️ cover ma tsawbatch: {e}"[:300])
+    try:
+        c = cover.caption(jd)
+        emit(job_id, rev, "caption", text=c["text"], problems=c["problems"])
+    except Exception as e:
+        emit(job_id, rev, "info", text=f"⚠️ caption ma tsawbatch: {e}"[:300])
+    emit(job_id, rev, "sources", sources=(cover_meta(jd).get("sources") or [])[:8])
 
 
 def gpu_busy():
@@ -488,6 +565,15 @@ def work_once(job_id, action):
             emit(job_id, st["rev"], "done", mb=(log.get("output") or {}).get("mb"), duration=(log.get("output") or {}).get("duration"),
                  video=f"/jobs/{job_id}/reel.mp4", fallbacks=log.get("fallbacks", [])[:5],
                  visuals=st.get("visuals") if st.get("engine") == "bespoke" else st.get("visuals"))
+        publish_kit(job_id, st["rev"])
+    elif action == "cover":
+        st = load(job_id)
+        if st["state"] != "done":
+            return
+        try:
+            send_cover(job_id, st["rev"])
+        except Exception as e:
+            emit(job_id, st["rev"], "info", text=f"⚠️ cover ma tsawbatch: {e}"[:300])
 
 
 QV: "queue.Queue[tuple[str, str]]" = queue.Queue()  # visuals: own queue, plan/render of other reels never wait
@@ -539,9 +625,22 @@ def health():
     return {"ok": True, "engine": ENGINE, "queue": Q.qsize(), "visuals_queue": QV.qsize(), "gpu_models": gpu_busy()}
 
 
+def parse_extra(extra):
+    """writer data that travels with the script (v6): cover_title, sources, numbers. Bad / missing -> {} (never an error)"""
+    try:
+        x = json.loads(extra) if extra and len(extra) < 20000 else {}
+    except ValueError:
+        return {}
+    if not isinstance(x, dict):
+        return {}
+    srcs = [{k: str(s.get(k, ""))[:300] for k in ("id", "publisher", "kind", "url")} for s in (x.get("sources") or []) if isinstance(s, dict)][:8]
+    nums = [{k: str(n.get(k, ""))[:80] for k in ("digits", "spoken")} for n in (x.get("numbers") or []) if isinstance(n, dict)][:20]
+    return {"cover_title": str(x.get("cover_title") or "")[:120], "sources": srcs, "numbers": nums}
+
+
 @app.post("/scripts")
 async def scripts(chat_id: str = Form(...), audio_message_id: str = Form(...), script: str = Form(...),
-                  title: str = Form(""), url: str = Form(""), audio: UploadFile = File(...)):
+                  title: str = Form(""), url: str = Form(""), extra: str = Form(""), audio: UploadFile = File(...)):
     """n8n, right after sending a voice: the exact TTS text + the audio, keyed by the audio message"""
     job_id = f"{chat_id}-{audio_message_id}"
     jdir(job_id)
@@ -558,6 +657,7 @@ async def scripts(chat_id: str = Form(...), audio_message_id: str = Form(...), s
     (d / "audio.in").write_bytes(data)
     write_atomic(d / "script.txt", text + "\n")
     write_atomic(d / "meta.json", json.dumps({"title": title, "url": url, "chat_id": chat_id, "audio_message_id": audio_message_id}, ensure_ascii=False))
+    write_atomic(d / "cover.json", json.dumps(parse_extra(extra), ensure_ascii=False))
     return {"stored": job_id}
 
 
@@ -578,6 +678,8 @@ async def create_job(request: Request):
             raise HTTPException(404, "no script stored for this voice (voices sent before the Reel button cannot be used)")
         jd.mkdir(parents=True, exist_ok=True)
         shutil.copy(src / "script.txt", jd / "script.txt")
+        if (src / "cover.json").exists():
+            shutil.copy(src / "cover.json", jd / "cover.json")
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src / "audio.in"), "-ac", "1", "-ar", "24000", str(jd / "voice.wav")], capture_output=True, text=True)
         if r.returncode != 0:
             shutil.rmtree(jd)
@@ -734,6 +836,60 @@ async def retry(job_id: str, request: Request):
         Q.put((job_id, stage))
         emit(job_id, st["rev"], "queued", position=queue_position(job_id), retry=stage)
     return {"job": job_id, "state": st["state"], "rev": st["rev"]}
+
+
+# ---------------------------------------------------------------- Claude fallback writer (script source v6)
+def _claude_write(req):
+    import writer  # lazy: the service starts without it
+    return writer.write(req)
+
+
+WRITER = {"fn": _claude_write}
+
+
+@app.post("/writer/claude")
+def writer_claude(b: dict):
+    """n8n, only after the Gemini API failed: the same prompt + JSON schema, written by claude -p in the sandbox (no tool).
+    Sync endpoint (thread pool), own lock in writer.py: never waits for, nor blocks, the render worker."""
+    if not isinstance(b, dict):
+        raise HTTPException(400, "body must be a JSON object")
+    req = {k: b.get(k) for k in ("story_key", "attempt", "system", "user", "schema")}
+    if not isinstance(req["story_key"], str) or not req["story_key"] or len(req["story_key"]) > 300:
+        raise HTTPException(400, "story_key missing")
+    if not all(isinstance(req[k], str) and 0 < len(req[k]) <= 80000 for k in ("system", "user")) or not isinstance(req["schema"], dict):
+        raise HTTPException(400, "system, user (text) and schema (object) are required")
+    r = WRITER["fn"](req)
+    if r.get("ok"):
+        return {"writer": "claude", **r}
+    code = 429 if r.get("reason") in ("daily_limit", "story_limit", "limit") else 502
+    return JSONResponse({"writer": "claude", **r}, status_code=code)
+
+
+@app.get("/jobs/{job_id}/cover.png")
+def cover_png(job_id: str):
+    load(job_id)
+    p = jdir(job_id) / "cover.png"
+    if not p.exists():
+        raise HTTPException(404, "no cover yet")
+    return FileResponse(p, media_type="image/png", filename=f"3lach-cover-{job_id}.png")
+
+
+@app.post("/jobs/{job_id}/cover")
+async def new_cover(job_id: str, request: Request):
+    """owner reply to the cover: a new title -> checked like the writer's -> new cover (same visual rules)"""
+    b = await json_body(request)
+    title = screen._n(str(b.get("title", "")))[:200]
+    with LOCK:
+        st = load(job_id)
+        check_rev(st, b.get("rev", -1), ["done"])
+        errs = screen.cover_problems(jdir(job_id), title) if title else ["3onwan khawi"]
+        if errs:
+            emit(job_id, st["rev"], "cover_error", errors=errs)
+            return JSONResponse({"errors": errs}, status_code=422)
+        screen.set_cover(jdir(job_id), title)
+        Q.put((job_id, "cover"))
+        emit(job_id, st["rev"], "info", text=f"🖼️ kansawb cover jdid: {title}")
+    return {"title": title, "queued": True}
 
 
 @app.get("/jobs/{job_id}/reel.mp4")

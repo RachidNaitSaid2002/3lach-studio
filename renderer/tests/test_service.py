@@ -44,6 +44,13 @@ def svc(tmp_path, monkeypatch):
                 active[0] -= 1
 
     service.RUNNER["fn"] = fake
+
+    def fake_cover(job_dir, title):
+        calls.append((job_dir.name, "cover:" + title))
+        (job_dir / "cover.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        return {"ok": True, "scene": "S01", "kind": "bespoke", "check": {"ok": True, "issues": []}, "tried": ["S01 bespoke: ok"]}
+
+    service.RUNNER["cover"] = fake_cover
     from fastapi.testclient import TestClient
     with TestClient(service.app, base_url="http://127.0.0.1:8787") as c:
         c.calls, c.peak, c.svc = calls, peak, service
@@ -419,3 +426,85 @@ def test_many_approves_and_reads_at_once_one_render(svc):
     wait(svc, job, "done")
     time.sleep(0.3)
     assert [c for c in svc.calls if c[1] == "render"] == [(job, "render")]
+
+
+# ---------------------------------------------------------------- cover + caption + sources after the MP4
+def store_v6(c, msg=301, extra=None):
+    wav = (FIXTURE / "voice.wav").read_bytes()
+    x = extra if extra is not None else {"cover_title": "جوج سطور ف تيست واحد", "sources": [{"id": "S1", "publisher": "Ex", "kind": "article", "url": "https://ex.com/a", "junk": 1}],
+                                         "numbers": [{"digits": "2", "spoken": "جوج"}]}
+    r = c.post("/scripts", headers=H, data={"chat_id": "7994050999", "audio_message_id": str(msg), "script": "سطر واحد.\nسطر جوج ف تيست واحد. <short pause>",
+                                            "extra": json.dumps(x, ensure_ascii=False)}, files={"audio": ("v.wav", wav, "audio/wav")})
+    assert r.status_code == 200, r.text
+    return f"7994050999-{msg}"
+
+
+def to_done(c, job):
+    assert c.post("/jobs", headers=H, json={"chat_id": 7994050999, "audio_message_id": int(job.split("-")[1])}).status_code == 200
+    st = wait(c, job, "review")
+    assert c.post(f"/jobs/{job}/approve", headers=H, json={"rev": st["rev"]}).status_code == 200
+    return wait(c, job, "done")
+
+
+def test_cover_title_from_the_writer_in_screen_txt_and_review(svc, tmp_path):
+    job = store_v6(svc)
+    assert svc.post("/jobs", headers=H, json={"chat_id": 7994050999, "audio_message_id": 301}).status_code == 200
+    wait(svc, job, "review")
+    jd = tmp_path / "jobs" / job
+    assert json.loads((jd / "cover.json").read_text())["sources"][0] == {"id": "S1", "publisher": "Ex", "kind": "article", "url": "https://ex.com/a"}
+    assert "cover: جوج سطور ف تيست واحد" in (jd / "screen.txt").read_text()
+    rv = [e for e in events(svc) if e["type"] == "review"][-1]
+    assert "cover: جوج سطور ف تيست واحد" in rv["telegram"]["text"]
+
+
+def test_cover_edit_in_review_is_checked(svc, tmp_path):
+    job = store_v6(svc, 302)
+    assert svc.post("/jobs", headers=H, json={"chat_id": 7994050999, "audio_message_id": 302}).status_code == 200
+    st = wait(svc, job, "review")
+    r = svc.post(f"/jobs/{job}/edits", headers=H, json={"rev": st["rev"], "text": "cover: OpenAI دارت 90 حاجة"})
+    assert r.status_code == 422 and any("OpenAI" in e and "90" in e for e in r.json()["errors"])
+    r = svc.post(f"/jobs/{job}/edits", headers=H, json={"rev": st["rev"], "text": "cover: سطر جوج ف تيست واحد"})
+    assert r.status_code == 200, r.text
+    assert svc.svc.screen.cover_title(tmp_path / "jobs" / job) == "سطر جوج ف تيست واحد"
+
+
+def test_after_the_mp4_cover_caption_sources_then_reply_new_title(svc, tmp_path):
+    job = store_v6(svc, 303)
+    to_done(svc, job)
+    time.sleep(0.3)
+    evs = events(svc)
+    types = [e["type"] for e in evs]
+    i = types.index("done")
+    assert types[i + 1:i + 4] == ["cover", "caption", "sources"], types
+    cov, cap, src = evs[i + 1]["telegram"], evs[i + 2]["telegram"], evs[i + 3]["telegram"]
+    assert cov["method"] == "sendDocument" and cov["field"] == "document" and cov["file"] == f"/jobs/{job}/cover.png"
+    assert cov["caption"].startswith(f"🖼️ Cover · {job} · rev ") and "جوج سطور ف تيست واحد" in cov["caption"]
+    assert cap["method"] == "sendMessage" and cap["entities"] == [{"type": "pre", "offset": 0, "length": svc.svc.u16(cap["text"])}]
+    assert "تابع @3lach.ai" in cap["text"] and len([w for w in cap["text"].split() if w.startswith("#")]) == 5
+    assert "https://ex.com/a" in src["text"] and src["text"].startswith("📚 Sources")
+    assert svc.get(f"/jobs/{job}/cover.png", headers=H).status_code == 200
+    rev = svc.get(f"/jobs/{job}", headers=H).json()["rev"]
+    # reply to the cover: a bad title is refused with the reasons, a good one gives a new cover
+    r = svc.post(f"/jobs/{job}/cover", headers=H, json={"rev": rev, "title": "شوف هاد التيست"})
+    assert r.status_code == 422
+    assert [e for e in events(svc) if e["type"] == "cover_error"]
+    r = svc.post(f"/jobs/{job}/cover", headers=H, json={"rev": rev, "title": "سطر جوج ف تيست واحد"})
+    assert r.status_code == 200, r.text
+    time.sleep(0.4)
+    new = [e for e in events(svc) if e["type"] == "cover"]
+    assert new and "سطر جوج ف تيست واحد" in new[-1]["telegram"]["caption"]
+    assert (job, "cover:سطر جوج ف تيست واحد") in svc.calls
+
+
+def test_no_title_and_no_sources_v5_script(svc, tmp_path):
+    job = store(svc, 304)          # v5: no extra
+    to_done(svc, job)
+    time.sleep(0.3)
+    evs = events(svc)
+    by = {e["type"]: e for e in evs}
+    if "cover_missing" in by:
+        assert by["cover_missing"]["telegram"]["text"].startswith(f"🖼️ Cover · {job} · rev ")
+    else:
+        assert by["cover"]["telegram"]["method"] == "sendDocument"
+    assert "ma kaynin" in by["sources"]["telegram"]["text"]
+    assert by["caption"]["telegram"]["entities"][0]["type"] == "pre"

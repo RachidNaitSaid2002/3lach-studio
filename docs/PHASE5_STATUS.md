@@ -192,3 +192,39 @@ n8n: deactivate "(reel v5)", activate "(reel)". Service: `rm ~/.config/systemd/u
 
 ## Not done
 v27 / v28 (later). Re-import of the updated v5 Parse (owner).
+
+## Script source v6 (Gemini API, 2026-12-01): built, offline test blocked by Google 503
+- `python3 n8n/build_v6.py` → `n8n/3lach-all-in-one-reel-v6.json` ("3lach - All in one (reel v6)", inactive, new id;
+  v5 untouched). Gemini calls use the credential "Header Auth account" (no key in the file, checked by the builder).
+- Models (Gemini API docs, 2026-12): writer `gemini-3.8-flash` (stable), fallback after a 503 `gemini-3.6-flash`;
+  score `gemini-3.5-flash-lite` (there is no 3.8 Flash-Lite text model); gemma local = option / fallback.
+  Free-tier RPM/RPD are not in the docs (AI Studio shows them per project); RPD resets at midnight Pacific.
+- Writer: one request, structured JSON (`responseJsonSchema`), lines with full harakat; Harakat?/Harakat/Verify removed.
+  Checks on the text without harakat: 170–220 words, structure (hook, story, why, "وَلَكِنْ رْدّْ البَالْ", question, share;
+  follow line added), full harakat, numbers in letters + `numbers[]` proven by a source quote, evidence word for word,
+  names / example facts only from the sources, no accusation without a source, no fusha, STYLE+TEXT ≤ 3500 chars.
+  Sources = article + up to 2 "also" links; < 150 source words → no request ("source qsir").
+- Quota/errors: own daily caps (writer 20, score 40), 429 per day → stop with the reset time in Telegram, 429 per minute
+  → wait Google's retryDelay, 503 → wait 30 s then the fallback model; at most 2 waits + 1 repair, no loop.
+- Tests: `node n8n/tests/test_v6.mjs` 18/18; long harakat script through planner/screen/brief/library check OK (398/398).
+- Offline test (`n8n/tests/run_v6_offline.mjs`, key read by the runner only): 4 runs, 38 Gemini requests (score 8,
+  writer 30 incl. waits). Score worked. Writer: Google 503 "high demand" on both `gemini-3.8-flash` and
+  `gemini-3.6-flash` for the 2 stories with long sources, 4 times. The 3rd story got a script in run 2, but from its
+  title only (bug: RSS fallback read `story.long`, Top passes `story.facts`; the article fetch was blocked): the
+  checks passed while most sentences were not in the source. Fixed (fallback + "source qsir" guard), and that story is
+  now refused (74 words of source). No usable script yet.
+
+## Claude fallback writer for the script source (2026-12-01): built and tested offline, not switched
+- When: only after a Gemini API failure (503 after the waits, 429 per day or our daily cap, 429 per minute after the
+  waits, timeout/error). A script refused by the checks is repaired by the SAME writer (Gemini or Claude).
+- How: n8n v6 `Gemini?` → `Write Claude` (POST http://127.0.0.1:8787/writer/claude, header X-3lach) → `Claude out` →
+  the same Check. `renderer/writer.py`: `claude -p` in the bespoke sandbox (empty HOME, no project file, token in the
+  env only, redaction + leak check), `--tools ""` (no tool at all), `--system-prompt` + `--json-schema` = the Gemini
+  prompt and schema, sources in the user turn as data. Config `writer` in `renderer/bespoke_config.json`:
+  `claude-sonnet-5-5`, effort `medium`, 3 scripts/day, 2 calls per story (request + repair), timeout 300 s; bespoke
+  stays `claude-opus-5-5`. Own lock + sync endpoint (thread pool): never waits for the render worker (test).
+- Telegram: "✍️ Gemini (model)" or "✍️ Claude (model) · Gemini ma khdmch: <reason>"; Claude not possible (daily limit,
+  service down, error) → "⛔ Gemini w Claude ma khdmouch" with the reason, no retry, no automatic gemma.
+- Tests: `n8n/tests/test_v6.mjs` 23/23, `renderer/tests/test_writer.py` 10/10 (limits, isolation with the stub in the
+  real sandbox, failures, endpoint during a render). The running service does not have the endpoint until a restart.
+- CLAUDE.md rule change proposed to the owner, not applied.

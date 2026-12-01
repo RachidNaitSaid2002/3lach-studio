@@ -139,12 +139,13 @@ NEUTRAL = ["tiles", "bars", "beams"]
 LABEL_MAX = 28
 
 
-def write_library(job, only=None):
+def write_library(job, only=None, dest=None):
     """one small file per segment (library v2: LibScene / LibSteps); same lint + probe as bespoke scenes.
-    only = a set of scene ids: replace just those files (per-scene fallback), keep the other (bespoke) scenes"""
+    only = a set of scene ids: replace just those files (per-scene fallback), keep the other (bespoke) scenes.
+    dest = another folder (cover of a classic reel), default job/bespoke"""
     job = pathlib.Path(job)
     b = json.loads((job / "brief.json").read_text())
-    d = job / "bespoke"
+    d = pathlib.Path(dest) if dest else job / "bespoke"
     if only is None:
         shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True, exist_ok=True)

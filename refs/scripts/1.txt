@@ -1,0 +1,18 @@
+STYLE (Voice: Puck): A real Moroccan guy in his twenties telling his friend at a café, in disbelief, about breaking news from America today. NOT a narrator, NOT a news anchor. Opens urgent and fast like breaking news ("عاجل"); counts the week's events on his fingers with rising disbelief; a short laugh ("هه") on "واش الـ AI"; calm and honest on "بلا ما نكذبو عليك"; practical and friendly on the advice; confident on the ending. About 75 seconds. Read only the text below, word for word, in Moroccan Darija. Pronounce "JPMorgan Chase", "Chase", "Bank of America", "Wells Fargo", "U.S. Bank", "Zelle", "Downdetector", "Microsoft", "bug", "cloud" in English. Say "AI" in English ("ay-ay"). Do not read any brackets. After the very last word, stay silent for one full second — do not cut the last word.
+
+TEXT:
+عَاجِلْ... لْيُومْ، البْنَاكْ الكْبَارْ فْمِرِيكَانْ طَاحُو.
+JPMorgan Chase، Bank of America، Wells Fargo، U.S. Bank، وْحَتَّى Zelle دْيَالْ التَّحْوِيلَاتْ.
+النَّاسْ مَا بْقَاوْشْ قَادْرِينْ يْدْخْلُو لْلْحْسَابَاتْ دْيَالْهُمْ، يْشُوفُو الفْلُوسْ، وْلَا يْصِيفْطُو.
+عْلَى حْسَابْ Downdetector، مْعَ الجُوجْ دْيَالْ العْشِيَّة فْنْيُويُورْكْ: كْثَرْ مْنْ رْبْعَة أَلَافْ وْسْبْعْمِيَّة بْلَاغْ عْلَى Chase بُوحْدُو، وْأَلْفَيْنْ عْلَى Bank of America.
+Chase خْرْجَاتْ وْقَالَتْ: هَادَا bug تِقْنِي كَيْعَطّْلْ شِي عَمَلِيَّاتْ، مَاشِي هُجُومْ سِيبْرَانِي، وْالحْسَابَاتْ وْالفْلُوسْ بَاقْيِينْ مْتَاحِينْ.
+وَلَكِنْ تْسْنَّا... شُوفْ هَادْ السِّيمَانَة:
+الخْمِيسْ، Microsoft طَاحْ فْرْبْعَة وْسْبْعِينْ دَوْلَة.
+الجُمْعَة، مِرِيكَانْ وْقْفَاتْ الطِّيَّارَاتْ كَامْلِينْ.
+وْلْيُومْ، البْنَاكْ.
+وْقْبَلْ عْشْرَة دْيَالْ الإِيَّامْ، مِيَّة وْتْمَنْيَة وْعِشْرِينْ بَنْكَة فْاليَابَانْ طَاحُو فْنْهَارْ وَاحْدْ.
+وَاشْ الـ AI؟ وَاشْ هَاكَرْزْ؟ هه.
+بْلَا مَا نْكْذْبُو عْلِيكْ: حَتَّى لْدَابَا، حَتَّى وَاحْدْ مَا أَكَّدْ سَبَبْ وَاحْدْ مْشْتَرَكْ بِينْ هَادْشِي كَامْلْ. وْبْزَّافْ دْيَالْ البْنَاكْ مَا شْرْحَاتْشْ عْلَاشْ.
+وَلَكِنْ الدَّرْسْ وَاضْحْ: العَالَمْ وَلَّى كُلُّو مْعَلَّقْ فْشِي سِيسْتِيمَاتْ قْلَالْ... إِلَا طَاحْ وَاحْدْ، كَيْطِيحْ كُلْشِي مْعَاهْ.
+النَّصِيحَة: دِيمَا خْلِّي شْوِيَّة دْيَالْ الكَاشْ، وْكَارْطَة تَانْيَة مْنْ بَنْكَة أُخْرَى.
+وْصِيفْطْ هَادْ الفِيدْيُو لْصَاحْبَكْ اللِّي مَا كَيْهْزّْ حَتَّى دْرْهَمْ فْجِيبُو... وْتَابَعْ عْلَاشْ دُوتْ إِي آيْ.

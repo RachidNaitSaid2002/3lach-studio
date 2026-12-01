@@ -36,3 +36,23 @@ def test_string_static_data_and_empty_memory():
     assert g["sent"] == [s("x", 2)]
     g, _ = merged_memory([wf(V5, True, [])])
     assert g["sent"] == []
+
+
+def test_v6_switch_gets_the_live_v5_memory_and_rollback_gets_v6_news():
+    V6 = "3lach - All in one (reel v6)"
+    # switch: v5 active, v6 not imported yet -> v6 file gets v5's memory
+    g, _ = merged_memory([wf(OLD, False, [s("a", 1)]), wf(V5, True, [s("b", 5)])])
+    assert {x["url"] for x in g["sent"]} == {"a", "b"}
+    # rollback: v6 was active and picked "c" -> v5 file gets it too, so the news are not repeated
+    g, info = merged_memory([wf(V5, False, [s("b", 5)]), wf(V6, True, [s("b", 5), s("c", 9)])])
+    assert {x["url"] for x in g["sent"]} == {"b", "c"} and f"base {V6!r}" in info
+
+
+def test_write_memory_touches_only_static_data(tmp_path):
+    import json
+    from refresh_v5_static import write_memory
+    f = tmp_path / "w.json"
+    f.write_text(json.dumps({"id": "x", "nodes": [1], "active": False, "staticData": {"node:Every": {"r": 1}}}))
+    write_memory(f, {"sent": [s("a", 1)]})
+    w = json.loads(f.read_text())
+    assert w == {"id": "x", "nodes": [1], "active": False, "staticData": {"global": {"sent": [s("a", 1)]}}}

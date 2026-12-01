@@ -3,6 +3,12 @@
 # STUB_MODE: good | bad_then_good | always_bad | sleep | leak
 import json, os, sys, time, pathlib
 prompt = sys.argv[sys.argv.index("-p") + 1]
+if os.environ.get("STUB_MODE") == "writer":   # Claude fallback writer: one JSON result, no tool, nothing written
+    seen = {"home": sorted(os.listdir(os.environ["HOME"])), "project_visible": os.path.exists("/home/rachid/3lach-studio/CLAUDE.md"),
+            "work_out": sorted(os.listdir("/work/out")), "tools": sys.argv[sys.argv.index("--tools") + 1]}
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "num_turns": 1, "total_cost_usd": 0.0,
+                      "structured_output": {"hook": "x", "seen": seen}, "result": ""}), flush=True)
+    sys.exit(0)
 mode = os.environ.get("STUB_MODE", "good")
 out = pathlib.Path("/work/out")
 brief = json.loads(pathlib.Path("/work/in/brief.json").read_text())
